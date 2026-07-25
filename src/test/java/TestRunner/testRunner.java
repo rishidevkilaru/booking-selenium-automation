@@ -7,11 +7,12 @@ import io.cucumber.testng.CucumberOptions;
     features = "src/test/java/Featurefiles/login_page.feature",
     glue = "StepDefinitions",
     monochrome = true,
-    tags = ""
-    // plugin = {
-    //     "pretty",
-    //     "html:target/cucumber-reports/cucumber-pretty.html",
-    //     "json:target/cucumber-reports/CucumberTestReport.json",
+    tags = "",
+    plugin = {
+        "pretty",
+        "html:target/cucumber-reports/cucumber-pretty.html",
+        "json:target/cucumber-reports/CucumberTestReport.json"
+    }
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests{
