@@ -1,31 +1,29 @@
 package StepDefinitions;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
 
+import PageObjects.PageObjects;
+import Pages.LoginPage;
+import Utilities.TestContextUtility;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 
 public class LoginPageStepDefinition {
 
-    public WebDriver driver;
+    WebDriver driver;
+    PageObjects pageObjects;
+    LoginPage loginPage;
+
+    public LoginPageStepDefinition(TestContextUtility testContextUtility){
+        this.driver = testContextUtility.driver;
+        pageObjects = new PageObjects(testContextUtility);
+        this.loginPage = pageObjects.loginPageObject();
+    }
 
     @Given("user is on login page")
     public void userCheckLoginPageLoad() throws Exception{
-        System.setProperty("webdriver.chrome.driver","D:\\My Learnings\\Selenium+Cucumber+Java\\Booking.com_Selenium_Practice\\booking_app_selenium_practice\\src\\main\\java\\Drivers\\chromedriver.exe");
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        driver.get("https://www.booking.com/");
-        Thread.sleep(5000);
-        driver.findElement(By.xpath("//body//div[@id='onetrust-consent-sdk']//button[@id='onetrust-accept-btn-handler']")).click();
-        Thread.sleep(2000);
-        driver.findElement(By.xpath("//span[contains(text(),'Sign in or register')]")).click();
-        Thread.sleep(2000);
-        driver.findElement(By.id("username")).sendKeys("rishidevkilaru2995@gmail.com");
-        
-        
+        loginPage.loginPageLoad();
     }
 
     @When("user enter emailaddress and password")

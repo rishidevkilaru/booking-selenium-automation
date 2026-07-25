@@ -8,10 +8,14 @@ import io.cucumber.testng.CucumberOptions;
     glue = "StepDefinitions",
     monochrome = true,
     tags = ""
+    // plugin = {
+    //     "pretty",
+    //     "html:target/cucumber-reports/cucumber-pretty.html",
+    //     "json:target/cucumber-reports/CucumberTestReport.json",
 )
 
-public class testRunner extends AbstractTestNGCucumberTests{
-    //mvn test -Dtest=testRunner
-    //mvn -Dmaven.surefire.debug test -Dtest=testRunner - DEBUG mode
+public class TestRunner extends AbstractTestNGCucumberTests{
+    // mvn test -Dtest=TestRunner
+    // mvn -Dmaven.surefire.debug test -Dtest=TestRunner - DEBUG mode
 }
 
