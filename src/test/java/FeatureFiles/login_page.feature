@@ -1,7 +1,21 @@
 Feature: Booking.com Login Page Functionality
 
-Scenario: Test Login page
+Scenario Outline: User login with Email Address
 Given user is on login page
-When user enter emailaddress and password
-Then user click on login button
-Then user should be logged into application successfully
+When user enter emailaddress as "<EmailAddress>"
+Then user click on "Continue with EmailAddress" button
+Then user be logged into application successfully
+Example:
+|EmailAddress|
+|rishidevkilaru2995@gmail.com|
+
+@ContinueWithGoogleLogin
+Scenario Outline: User login with Google account
+Given user is on login page
+When user click on google login link
+Then user enter "<EmailAddress>" and "<Password>" in google login page
+And user click on "Continue" button
+Then user be logged into application successfully
+Examples:
+|EmailAddress|Password|
+|rishidevkilaru2995@gmail.com|xxxxxxxxxx|

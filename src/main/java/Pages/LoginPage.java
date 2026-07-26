@@ -1,5 +1,9 @@
 package Pages;
 
+import java.util.Iterator;
+import java.util.List;
+import java.util.Set;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +16,12 @@ public class LoginPage {
     WebDriver driver;
     GenericActions genericActions;
 
+    public LoginPage(WebDriver driver){
+        this.driver = driver;
+        this.genericActions = new GenericActions(driver);
+        PageFactory.initElements(driver, this); // this is to initialize the @FindBy keyword and find elements in the page and assign them to the webelements
+    }
+
     @FindBy(xpath = "//body//div[@id='onetrust-consent-sdk']//button[@id='onetrust-accept-btn-handler']")
     WebElement acceptCookies;
 
@@ -23,20 +33,88 @@ public class LoginPage {
 
     @FindBy(xpath = "//span[contains(text(),'Continue with')]")
     WebElement continueWithEmailButton;
-     
-    public LoginPage(WebDriver driver){
-        this.driver = driver;
-        this.genericActions = new GenericActions(driver);
-        PageFactory.initElements(driver, this); // this is to initialize the @FindBy keyword and find elements in the page and assign them to the webelements
-    }
 
+    @FindBy(xpath = "//a[@title='Sign in with Google']")
+    WebElement googleLoginLink;
+
+    @FindBy(xpath = "//div[contains(text(),'Email or phone')]/preceding-sibling::input")
+    WebElement googleEmailAddress;
+
+    @FindBy(xpath = "//div[contains(text(),'Enter your password')]/preceding-sibling::input")
+    WebElement googlePassword;
+
+    @FindBy(xpath = "//span[contains(text(),'Next')]")
+    WebElement nextButton;
+
+    @FindBy(xpath = "//ul[@class='Dl08I']/li//div[@class='yAlK0b']")
+    List<WebElement> googleAccountList;
+     
+    
     public void loginPageLoad() throws Exception{
         genericActions.clickAction(acceptCookies);
         genericActions.clickAction(signInOrRegister);
-        genericActions.sendKeysAction(emailAddress, "rishidevkilaru2995@gmail.com");
+    }
+
+    public void enterEmailAddress(String emailAddress) throws Exception{
+        genericActions.sendKeysAction(this.emailAddress, emailAddress);
         genericActions.clickAction(continueWithEmailButton);
         Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
         System.out.println(genericActions.getTitleAction());
+    }
+
+    public void titleCheck() throws Exception{
+        String title = genericActions.getTitleAction();
+        if(title.contains("Booking.com")){
+            System.out.println("User is logged in successfully");
+        }
+        else{
+            System.out.println("User is NOT logged in successfully");
+        }
+    }
+
+    public void clickLoginButton() throws Exception{
+        genericActions.clickAction(continueWithEmailButton);
+    }
+
+    public void clickGoogleLoginLink() throws Exception{
+        genericActions.clickAction(googleLoginLink);
+        Thread.sleep(1500);
+    }
+
+    public void enterEmaillAddressPassword(String emailAddress, String password) throws Exception{
+        Set<String> windowHandles = driver.getWindowHandles(); //This step is common for both the approches
+        Iterator<String> iterator = windowHandles.iterator();
+        String parentWindow = iterator.next();
+        String childWindow = iterator.next();
+        driver.switchTo().window(childWindow);
+        System.out.println("Active Window changed successfully to child window");
+
+        // Set<String> windowHandles = driver.getWindowHandles();
+        // String currentWindow = driver.getWindowHandle();
+        // for(String window: windowHandles){
+        //     if(window!=currentWindow){
+        //         driver.switchTo().window(window);
+        //         break;
+        //     }
+        // }
+        // If Emailaddresses list is shown
+        // for(WebElement email: googleAccountList){
+        //     if(email.getText().equalsIgnoreCase(emailAddress)){
+        //         genericActions.clickAction(email);
+        //         break;
+        //     }
+        // }
+
+        genericActions.sendKeysAction(googleEmailAddress, emailAddress);
+        genericActions.clickAction(nextButton);
+        genericActions.sendKeysAction(googlePassword, password);
+        genericActions.clickAction(nextButton);
+
+
+    }
+
+    public void clickContinueButton() throws Exception{
+        
     }
 
 }

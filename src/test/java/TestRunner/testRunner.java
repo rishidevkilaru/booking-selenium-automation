@@ -7,7 +7,7 @@ import io.cucumber.testng.CucumberOptions;
     features = "src/test/java/Featurefiles/login_page.feature",
     glue = "StepDefinitions",
     monochrome = true,
-    tags = "",
+    tags = "@ContinueWithGoogleLogin",
     plugin = {
         "pretty",
         "html:target/cucumber-reports/cucumber-pretty.html",
