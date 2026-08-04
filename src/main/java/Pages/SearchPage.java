@@ -1,0 +1,146 @@
+package Pages;
+
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.PageFactory;
+
+import Utilities.GenericActions;
+
+public class SearchPage {
+
+    WebDriver driver;
+    GenericActions genericActions;
+
+    public SearchPage(WebDriver driver){
+        this.driver = driver;
+        this.genericActions = new GenericActions(driver);
+        PageFactory.initElements(driver, this);
+    }
+
+    @FindBy(xpath = "//button[span[@aria-label='Clear']]")
+    WebElement clearDestinationField;
+
+    @FindBy(xpath = "//div[label[contains(text(),'Enter destination')]]/child::div//input")
+    WebElement enterDestinationField;
+
+    @FindBy(xpath = "//span[contains(text(),'Check-in date')]")
+    WebElement selectDates;
+
+    @FindBy(xpath = "//span[contains(text(),'Search')]")
+    WebElement searchButton;
+
+    @FindBy(xpath = "//div[@class='d7bd90e008']/h3")
+    List<WebElement> calenderMonthList;
+
+    @FindBy(xpath = "//div[@class='d7bd90e008']/child::table/tbody/tr/td")
+    List<WebElement> dateList;
+
+    @FindBy(xpath = "//button[@aria-label='Next month']")
+    WebElement nextMonthButton;
+
+    @FindBy(xpath = "//button[@data-testid='occupancy-config']")
+    WebElement occupancyConfigButton;
+
+    @FindBy(xpath = "//span[@class='e32aa465fd']")
+    List<WebElement> adultsChildrenRoomsList;
+
+    public void enterDestination(String location) throws Exception{
+        genericActions.clickAction(clearDestinationField);
+        genericActions.sendKeysAction(enterDestinationField, location);
+    }
+
+    public void selectDates(String fromDate, String toDate, String fromMonth, String toMonth) {
+        genericActions.clickAction(selectDates);
+        boolean flag1 = true;
+        boolean flag2 = true;
+        while(flag1){
+            if(calenderMonthList.get(0).getText().contains(fromMonth)){
+                for(int j=0;j<dateList.size();j++){
+                    if(dateList.get(j).getText().equals(fromDate)){
+                        dateList.get(j).click();
+                        System.out.println("Selected from date clicked");
+                        flag1=false;
+                        break;
+                    }
+                }
+            }
+            else{
+                genericActions.clickAction(nextMonthButton);
+            }
+        }
+
+        while(flag2){
+            if(calenderMonthList.get(0).getText().contains(toMonth)){
+            for(int j=0;j<dateList.size();j++){
+                if(dateList.get(j).getText().equals(toDate)){
+                    dateList.get(j).click();
+                    System.out.println("Selected to date clicked");
+                    flag2=false;
+                    break;
+                }
+            }
+        }
+            else{
+                genericActions.clickAction(nextMonthButton);
+            }
+        }
+    }
+
+    public void selectOccupanctConfig(String adults, String children, String rooms){
+        genericActions.clickAction(occupancyConfigButton);
+        int adultCount = Integer.parseInt(adultsChildrenRoomsList.get(0).getText());
+        int childrenCount = Integer.parseInt(adultsChildrenRoomsList.get(1).getText());
+        int roomCount = Integer.parseInt(adultsChildrenRoomsList.get(2).getText());
+
+        //for Adults config
+        if(adultCount>Integer.parseInt(adults)){
+            int diff1 = adultCount-Integer.parseInt(adults);
+            for(int i=0;i<diff1;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Adults')]]/following-sibling::div/button)[1]")).click();
+            }
+        }
+        else if(adultCount<Integer.parseInt(adults)){
+            int diff2 = Integer.parseInt(adults)-adultCount;
+            for(int i=0;i<diff2;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Adults')]]/following-sibling::div/button)[2]")).click();
+            }
+        }
+
+        //for Children config
+        if(childrenCount>Integer.parseInt(children)){
+            int diff1 = childrenCount-Integer.parseInt(children);
+            for(int i=0;i<diff1;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Children')]]/following-sibling::div/button)[1]")).click();
+            }
+        }
+        else if(childrenCount<Integer.parseInt(children)){
+            int diff2 = Integer.parseInt(children)-childrenCount;
+            for(int i=0;i<diff2;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Children')]]/following-sibling::div/button)[2]")).click();
+            }
+        }
+
+        //for Rooms config
+        if(roomCount>Integer.parseInt(rooms)){
+            int diff1 = roomCount-Integer.parseInt(rooms);
+            for(int i=0;i<diff1;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Rooms')]]/following-sibling::div/button)[1]")).click();
+            }
+        }
+        else if(roomCount<Integer.parseInt(rooms)){
+            int diff2 = Integer.parseInt(rooms)-roomCount;
+            for(int i=0;i<diff2;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Rooms')]]/following-sibling::div/button)[2]")).click();
+            }
+        }
+    }
+
+    public void clickSearchButton(){
+        genericActions.clickAction(searchButton);
+    }
+
+}

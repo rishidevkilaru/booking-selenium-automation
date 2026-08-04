@@ -1,8 +1,6 @@
 package Utilities;
 
 import java.time.Duration;
-
-import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -18,24 +16,27 @@ public class GenericActions {
 
     public void waitAction(WebElement locator){
         if(locator!=null){
-        WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(30));
         wait.until(ExpectedConditions.visibilityOf(locator));
         }
     }
 
     public void sendKeysAction(WebElement locator,String value){
         waitAction(locator);
+        locator.click();
+        locator.clear();
         locator.sendKeys(value);
     }
 
     public void clickAction(WebElement locator){
+        waitAction(locator);
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", locator);
-        waitAction(locator);
         locator.click();
     }
 
-    public String getTitleAction(){
+    public String getTitleAction(WebElement locator){
+        waitAction(locator);
         return driver.getTitle();
     }
 

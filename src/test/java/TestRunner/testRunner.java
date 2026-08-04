@@ -4,10 +4,10 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "src/test/java/Featurefiles/login_page.feature",
+    features = "src/test/java/Featurefiles/search_page.feature",
     glue = "StepDefinitions",
     monochrome = true,
-    tags = "@ContinueWithGoogleLogin",
+    tags = "",
     plugin = {
         "pretty",
         "html:target/cucumber-reports/cucumber-pretty.html",

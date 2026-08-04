@@ -31,6 +31,9 @@ public class LoginPage {
     @FindBy(id = "username")
     WebElement emailAddress;
 
+    @FindBy(xpath = "//div[@class='Header_main']//a[@aria-label='Booking.com']")
+    WebElement pageTitle;
+
     @FindBy(xpath = "//span[contains(text(),'Continue with')]")
     WebElement continueWithEmailButton;
 
@@ -57,13 +60,11 @@ public class LoginPage {
 
     public void enterEmailAddress(String emailAddress) throws Exception{
         genericActions.sendKeysAction(this.emailAddress, emailAddress);
-        genericActions.clickAction(continueWithEmailButton);
-        Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
-        System.out.println(genericActions.getTitleAction());
     }
 
     public void titleCheck() throws Exception{
-        String title = genericActions.getTitleAction();
+        String title = genericActions.getTitleAction(pageTitle);
+        System.out.println("Title of the page is: "+title);
         if(title.contains("Booking.com")){
             System.out.println("User is logged in successfully");
         }
@@ -74,6 +75,7 @@ public class LoginPage {
 
     public void clickLoginButton() throws Exception{
         genericActions.clickAction(continueWithEmailButton);
+        //Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
     }
 
     public void clickGoogleLoginLink() throws Exception{
@@ -82,8 +84,8 @@ public class LoginPage {
     }
 
     public void enterEmaillAddressPassword(String emailAddress, String password) throws Exception{
-        Set<String> windowHandles = driver.getWindowHandles(); //This step is common for both the approches
-        Iterator<String> iterator = windowHandles.iterator();
+        Set<String> windows = driver.getWindowHandles(); //This step is common for both the approches
+        Iterator<String> iterator = windows.iterator();
         String parentWindow = iterator.next();
         String childWindow = iterator.next();
         driver.switchTo().window(childWindow);

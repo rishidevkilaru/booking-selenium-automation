@@ -15,12 +15,11 @@ public class Hooks {
     @Before
     public void setUp() throws Exception{
         driver.get("https://www.booking.com/");
-        Thread.sleep(5000);
     }
 
     @After
     public void tearDown(){
-        driver.quit();
+       //driver.quit();
     }
 
 }
