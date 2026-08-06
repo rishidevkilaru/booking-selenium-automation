@@ -16,8 +16,10 @@ public class GenericActions {
 
     public void waitAction(WebElement locator){
         if(locator!=null){
-        WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+        WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(40));
         wait.until(ExpectedConditions.visibilityOf(locator));
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        js.executeScript("arguments[0].scrollIntoView(true);", locator);
         }
     }
 
@@ -30,14 +32,17 @@ public class GenericActions {
 
     public void clickAction(WebElement locator){
         waitAction(locator);
-        JavascriptExecutor js = (JavascriptExecutor) driver;
-        js.executeScript("arguments[0].scrollIntoView(true);", locator);
         locator.click();
     }
 
     public String getTitleAction(WebElement locator){
         waitAction(locator);
         return driver.getTitle();
+    }
+
+    public String getTextAction(WebElement locator){
+        waitAction(locator);
+        return locator.getText();
     }
 
 }

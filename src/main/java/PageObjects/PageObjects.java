@@ -2,6 +2,7 @@ package PageObjects;
 
 import org.openqa.selenium.WebDriver;
 
+import Pages.HotelSelectionPage;
 import Pages.LoginPage;
 import Pages.SearchPage;
 import Utilities.TestContextUtility;
@@ -11,6 +12,7 @@ public class PageObjects {
     WebDriver driver;
     LoginPage loginPage;
     SearchPage searchPage;
+    HotelSelectionPage hotelSelectionPage;
 
     public PageObjects(TestContextUtility testContextUtility){
         this.driver = testContextUtility.driver;
@@ -22,6 +24,10 @@ public class PageObjects {
 
     public SearchPage searchPageObject(){
         return searchPage = new SearchPage(driver);
+    }
+
+    public HotelSelectionPage hotelSelectionPageObject(){
+        return hotelSelectionPage = new HotelSelectionPage(driver);
     }
 
 }

@@ -4,7 +4,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "src/test/java/Featurefiles/search_page.feature",
+    features = "src/test/java/Featurefiles/hotel_selection.feature",
     glue = "StepDefinitions",
     monochrome = true,
     tags = "",

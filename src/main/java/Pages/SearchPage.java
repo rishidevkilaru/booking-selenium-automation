@@ -27,7 +27,7 @@ public class SearchPage {
     @FindBy(xpath = "//div[label[contains(text(),'Enter destination')]]/child::div//input")
     WebElement enterDestinationField;
 
-    @FindBy(xpath = "//span[contains(text(),'Check-in date')]")
+    @FindBy(xpath = "//span[contains(text(),'Select dates')]")
     WebElement selectDates;
 
     @FindBy(xpath = "//span[contains(text(),'Search')]")
@@ -47,6 +47,9 @@ public class SearchPage {
 
     @FindBy(xpath = "//span[@class='e32aa465fd']")
     List<WebElement> adultsChildrenRoomsList;
+
+    @FindBy(xpath = "//h1[@aria-live='assertive']")
+    WebElement searchResultsText;
 
     public void enterDestination(String location) throws Exception{
         genericActions.clickAction(clearDestinationField);
@@ -141,6 +144,17 @@ public class SearchPage {
 
     public void clickSearchButton(){
         genericActions.clickAction(searchButton);
+    }
+
+    public void verifySearchResults() throws Exception{
+        Thread.sleep(2000);
+        String searchResults = genericActions.getTextAction(searchResultsText);
+       if(searchResults.toLowerCase().contains("properties found")){
+            System.out.println("Search results are displayed for the given location");
+        }
+        else{
+            System.out.println("Search results are NOT displayed for the given location");
+        }
     }
 
 }

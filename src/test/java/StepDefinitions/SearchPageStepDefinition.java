@@ -1,6 +1,5 @@
 package StepDefinitions;
 
-import org.openqa.selenium.WebDriver;
 import PageObjects.PageObjects;
 import Pages.SearchPage;
 import Utilities.TestContextUtility;
@@ -10,12 +9,10 @@ import io.cucumber.java.en.When;
 
 public class SearchPageStepDefinition {
 
-    WebDriver driver;
     SearchPage searchPage;
     PageObjects pageObjects;
 
     public SearchPageStepDefinition(TestContextUtility testContextUtility){
-        this.driver = testContextUtility.driver;
         this.pageObjects = new PageObjects(testContextUtility);
         this.searchPage = pageObjects.searchPageObject();
     }
@@ -41,8 +38,8 @@ public class SearchPageStepDefinition {
     }
 
     @Then("user sees the list of hotels for the given location")
-    public void user_sees_the_list_of_hotels_for_the_given_location() {
-        // Implementation for verifying the list of hotels
+    public void user_sees_the_list_of_hotels_for_the_given_location() throws Exception{
+        searchPage.verifySearchResults();
     }
 
 }

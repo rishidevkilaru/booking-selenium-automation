@@ -13,6 +13,7 @@ And user select dates as "<FromDate>" and "<ToDate>" and month as "<FromMonth>" 
 And user select number of guests by "<Adults>" and "<Children>" and Rooms by "<Rooms>"
 And user click on "Search" button
 Then user sees the list of hotels for the given location
+Then user select filters as "<PropertyRating>" and "<DistanceFromCenter>" and "<ReviewScore>" and "<MealPlan>"
 Examples:
-|Location|Adults|Children|Rooms|FromDate|ToDate|FromMonth|ToMonth|
-|Hyderabad|6|0|2|28|2|September|October|
+|Location|Adults|Children|Rooms|FromDate|ToDate|FromMonth|ToMonth|PropertyRating|DistanceFromCenter|ReviewScore|MealPlan|
+|Madikeri|10|0|4|7|12|August|August|5 stars||Very Good|Breakfast included|

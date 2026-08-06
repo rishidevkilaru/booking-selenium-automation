@@ -1,7 +1,5 @@
 package StepDefinitions;
 
-import org.openqa.selenium.WebDriver;
-
 import PageObjects.PageObjects;
 import Pages.LoginPage;
 import Pages.SearchPage;
@@ -14,14 +12,11 @@ import io.cucumber.java.en.Then;
 
 public class LoginPageStepDefinition {
 
-    WebDriver driver;
     PageObjects pageObjects;
     LoginPage loginPage;
     SearchPage searchPage;
-    GenericActions genericActions;
 
     public LoginPageStepDefinition(TestContextUtility testContextUtility){
-        this.driver = testContextUtility.driver;
         pageObjects = new PageObjects(testContextUtility);
         this.loginPage = pageObjects.loginPageObject();
         this.searchPage = pageObjects.searchPageObject();
