@@ -7,7 +7,7 @@ Then user click on "Continue with Email" button
 Then user be logged into application successfully
 When user enter "Madikeri" in Enter destination field
 And user select dates as "29" and "2" and month as "August" and "September"
-And user select number of guests by "5" and "0" and Rooms by "2"
+And user select number of guests by "5" and "0" and Rooms by "2" and children ages as "8" and "5" and "13" and ""
 And user click on "Search" button
 Then user sees the list of hotels for the given location
 

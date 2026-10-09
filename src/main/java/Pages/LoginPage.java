@@ -54,7 +54,7 @@ public class LoginPage {
      
     
     public void loginPageLoad() throws Exception{
-        genericActions.clickAction(acceptCookies);
+        //genericActions.clickAction(acceptCookies);
         genericActions.clickAction(signInOrRegister);
     }
 
@@ -75,48 +75,44 @@ public class LoginPage {
 
     public void clickLoginButton() throws Exception{
         genericActions.clickAction(continueWithEmailButton);
-        //Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
+        Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
     }
 
-    public void clickGoogleLoginLink() throws Exception{
-        genericActions.clickAction(googleLoginLink);
-        Thread.sleep(1500);
-    }
+    // public void clickGoogleLoginLink() throws Exception{
+    //     genericActions.clickAction(googleLoginLink);
+    //     Thread.sleep(1500);
+    // }
 
-    public void enterEmaillAddressPassword(String emailAddress, String password) throws Exception{
-        Set<String> windows = driver.getWindowHandles(); //This step is common for both the approches
-        Iterator<String> iterator = windows.iterator();
-        String parentWindow = iterator.next();
-        String childWindow = iterator.next();
-        driver.switchTo().window(childWindow);
-        System.out.println("Active Window changed successfully to child window");
+    // public void enterEmaillAddressPassword(String emailAddress, String password) throws Exception{
+    //     Set<String> windows = driver.getWindowHandles(); //This step is common for both the approches
+    //     Iterator<String> iterator = windows.iterator();
+    //     String parentWindow = iterator.next();
+    //     String childWindow = iterator.next();
+    //     driver.switchTo().window(childWindow);
+    //     System.out.println("Active Window changed successfully to child window");
 
-        // Set<String> windowHandles = driver.getWindowHandles();
-        // String currentWindow = driver.getWindowHandle();
-        // for(String window: windowHandles){
-        //     if(window!=currentWindow){
-        //         driver.switchTo().window(window);
-        //         break;
-        //     }
-        // }
-        // If Emailaddresses list is shown
-        // for(WebElement email: googleAccountList){
-        //     if(email.getText().equalsIgnoreCase(emailAddress)){
-        //         genericActions.clickAction(email);
-        //         break;
-        //     }
-        // }
+    //     // Set<String> windowHandles = driver.getWindowHandles();
+    //     // String currentWindow = driver.getWindowHandle();
+    //     // for(String window: windowHandles){
+    //     //     if(window!=currentWindow){
+    //     //         driver.switchTo().window(window);
+    //     //         break;
+    //     //     }
+    //     // }
+    //     // If Emailaddresses list is shown
+    //     // for(WebElement email: googleAccountList){
+    //     //     if(email.getText().equalsIgnoreCase(emailAddress)){
+    //     //         genericActions.clickAction(email);
+    //     //         break;
+    //     //     }
+    //     // }
 
-        genericActions.sendKeysAction(googleEmailAddress, emailAddress);
-        genericActions.clickAction(nextButton);
-        genericActions.sendKeysAction(googlePassword, password);
-        genericActions.clickAction(nextButton);
+    //     genericActions.sendKeysAction(googleEmailAddress, emailAddress);
+    //     genericActions.clickAction(nextButton);
+    //     genericActions.sendKeysAction(googlePassword, password);
+    //     genericActions.clickAction(nextButton);
 
 
-    }
-
-    public void clickContinueButton() throws Exception{
-        
-    }
+    // }
 
 }

@@ -1,5 +1,6 @@
 package Pages;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -7,6 +8,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 
 import Utilities.GenericActions;
 
@@ -93,7 +95,7 @@ public class SearchPage {
         }
     }
 
-    public void selectOccupanctConfig(String adults, String children, String rooms){
+    public void selectOccupanctConfig(String adults, String children, String rooms, String child1Age, String child2Age, String child3Age, String child4Age) throws Exception{
         genericActions.clickAction(occupancyConfigButton);
         int adultCount = Integer.parseInt(adultsChildrenRoomsList.get(0).getText());
         int childrenCount = Integer.parseInt(adultsChildrenRoomsList.get(1).getText());
@@ -113,7 +115,7 @@ public class SearchPage {
             }
         }
 
-        //for Children config
+         //for Children config
         if(childrenCount>Integer.parseInt(children)){
             int diff1 = childrenCount-Integer.parseInt(children);
             for(int i=0;i<diff1;i++){
@@ -122,8 +124,18 @@ public class SearchPage {
         }
         else if(childrenCount<Integer.parseInt(children)){
             int diff2 = Integer.parseInt(children)-childrenCount;
+            List<Integer> childAges = new ArrayList<>();
+            childAges.add(Integer.parseInt(child1Age.trim()));
+            childAges.add(Integer.parseInt(child2Age.trim()));
+            childAges.add(Integer.parseInt(child3Age.trim()));
+            childAges.add(Integer.parseInt(child4Age.trim()));
+            System.out.println("Children ages are: "+childAges);
             for(int i=0;i<diff2;i++){
                 driver.findElement(By.xpath("(//div[label[contains(text(),'Children')]]/following-sibling::div/button)[2]")).click();
+                Select childAgeDropdown = new Select(driver.findElement(By.xpath("(//select[@name='age'])["+(i+1)+"]")));
+                childAgeDropdown.selectByValue(String.valueOf(childAges.get(i)));
+                System.out.println("Child "+(i+1)+" age selected which is "+String.valueOf(childAges.get(i)));
+                Thread.sleep(3000);
             }
         }
 

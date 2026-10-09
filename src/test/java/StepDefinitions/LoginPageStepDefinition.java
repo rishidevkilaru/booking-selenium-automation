@@ -3,9 +3,7 @@ package StepDefinitions;
 import PageObjects.PageObjects;
 import Pages.LoginPage;
 import Pages.SearchPage;
-import Utilities.GenericActions;
 import Utilities.TestContextUtility;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
@@ -39,7 +37,7 @@ public class LoginPageStepDefinition {
             loginPage.clickLoginButton();
         }
         else if(button.equalsIgnoreCase("Continue")){
-            loginPage.clickContinueButton();
+            
         }
         else if(button.equalsIgnoreCase("Search")){
             searchPage.clickSearchButton();
@@ -56,12 +54,12 @@ public class LoginPageStepDefinition {
 
     @When("user click on google login link")
     public void user_click_on_google_login_link() throws Exception{
-        loginPage.clickGoogleLoginLink();
+        //loginPage.clickGoogleLoginLink();
     }
 
     @Then("user enter {string} and {string} in google login page")
     public void user_enter_email_address_and_password_in_google_login_page(String emailAddress, String password) throws Exception{
-        System.out.println("Email and password are "+emailAddress+", "+password);
-        loginPage.enterEmaillAddressPassword(emailAddress,password);
+        //System.out.println("Email and password are "+emailAddress+", "+password);
+        //loginPage.enterEmaillAddressPassword(emailAddress,password);
     }
 }

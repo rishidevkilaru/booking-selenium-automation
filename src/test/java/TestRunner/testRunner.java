@@ -4,7 +4,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "src/test/java/Featurefiles/hotel_selection.feature",
+    features = "src/test/java/Featurefiles/search_page.feature",
     glue = "StepDefinitions",
     monochrome = true,
     tags = "",
@@ -16,7 +16,8 @@ import io.cucumber.testng.CucumberOptions;
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests{
-    // mvn test -Dtest=TestRunner
-    // mvn -Dmaven.surefire.debug test -Dtest=TestRunner - DEBUG mode
+    // mvn test -Dtest=TestRunner   -- This will run the test with the default configuration
+    //mvn clean test -Dtest=TestRunner "-Dmaven.surefire.debug"     -- This will run the test in debug mode and you can attach the debugger to the process
+    //mvn test -Dtest=TestRunner -DstepDelayMs=1500     -- This will add a delay of 1500 milliseconds after each step execution
 }
 
