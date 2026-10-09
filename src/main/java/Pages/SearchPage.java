@@ -124,18 +124,21 @@ public class SearchPage {
         }
         else if(childrenCount<Integer.parseInt(children)){
             int diff2 = Integer.parseInt(children)-childrenCount;
+            for(int i=0;i<diff2;i++){
+                driver.findElement(By.xpath("(//div[label[contains(text(),'Children')]]/following-sibling::div/button)[2]")).click();
+            }
             List<Integer> childAges = new ArrayList<>();
             childAges.add(Integer.parseInt(child1Age.trim()));
             childAges.add(Integer.parseInt(child2Age.trim()));
             childAges.add(Integer.parseInt(child3Age.trim()));
             childAges.add(Integer.parseInt(child4Age.trim()));
             System.out.println("Children ages are: "+childAges);
-            for(int i=0;i<diff2;i++){
-                driver.findElement(By.xpath("(//div[label[contains(text(),'Children')]]/following-sibling::div/button)[2]")).click();
-                Select childAgeDropdown = new Select(driver.findElement(By.xpath("(//select[@name='age'])["+(i+1)+"]")));
-                childAgeDropdown.selectByValue(String.valueOf(childAges.get(i)));
-                System.out.println("Child "+(i+1)+" age selected which is "+String.valueOf(childAges.get(i)));
-                Thread.sleep(3000);
+            for(int c=0;c<Integer.parseInt(children);c++){
+                Select childAgeDropdown = new Select(driver.findElement(By.xpath("(//select[@name='age'])["+(c+1)+"]")));
+                childAgeDropdown.selectByValue(String.valueOf(childAges.get(c)));
+                System.out.println("Child "+(c+1)+" age selected which is "+String.valueOf(childAges.get(c)));
+                genericActions.clickAction(occupancyConfigButton);
+                //Thread.sleep(1000);
             }
         }
 
