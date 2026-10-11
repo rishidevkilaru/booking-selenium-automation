@@ -7,16 +7,28 @@ Then user click on "Continue with Email" button
 Then user be logged into application successfully
 When user enter "Madikeri" in Enter destination field
 And user select dates as "28" and "1" and month as "March" and "April"
-And user select number of guests by "20" and "4" and Rooms by "12" and children ages as "11" and "8" and "7" and "3"
+And user select number of guests by "2" and "1" and Rooms by "1" and children ages as "5" and "0" and "0" and "0"
 And user click on "Search" button
 Then user sees the list of hotels for the given location
-When user select filters as "5 stars" and "Very Good" and "Breakfast included"
-Then user sees list of hotels
-When user select hotel by "Taj Madikeri Resort & Spa Coorg"
-Then user lands on the hotel details page
 
-Scenario Outline: User select recommended room selection
-When user sees the recommended rooms from the hotel details page
-Then user click on Reserve Selection button
+# Scenario Outline: User select recommended room selection from a 5 star resort
+# When user select filters as "5 stars" and "Very Good" and "Breakfast included"
+# Then user sees list of hotels
+# When user select hotel by "Taj Madikeri Resort & Spa Coorg"
+# Then user lands on the hotel details page
+# When user sees the recommended rooms from the hotel details page
+# Then user click on Reserve Selection button
+# Then user confirms the room selection by clicking Reserve button
+# And user is navigated to booking details page
+
+Scenario Outline: User select room from budget friendly hotel
+When user select filters as "3 stars" and "Pleasant" and ""
+Then user sees list of hotels
+Then user select hotel with the the least price
+Then user lands on the hotel details page
+Then user selects the "<Rooms>" with the least price from the hotel details page
 Then user confirms the room selection by clicking Reserve button
 And user is navigated to booking details page
+Examples:
+| Rooms |
+| 1 |

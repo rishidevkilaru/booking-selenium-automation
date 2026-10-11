@@ -1,11 +1,14 @@
 package Pages;
 
 import java.util.List;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.Select;
 import Utilities.GenericActions;
+import org.openqa.selenium.interactions.Actions;
 
 public class RoomSelectionPage {
 
@@ -24,7 +27,7 @@ public class RoomSelectionPage {
     @FindBy(xpath ="//a[span[contains(text(),'Reserve your selection')]]")
     WebElement reserveYourSelectionButton;
 
-    @FindBy(xpath ="//button[span[contains(text(),'reserve')]]")
+    @FindBy(xpath ="//div[@class='hprt-reservation-cta']/button[span[contains(text(),'reserve')]]")
     WebElement reserveButton;
 
     @FindBy(id ="user-details-heading")
@@ -36,6 +39,12 @@ public class RoomSelectionPage {
     @FindBy(xpath ="//td[@class='roomName']//span[@class='bui-f-font-featured']")
     List<WebElement> roomsCountList;
 
+    @FindBy(xpath = "//div[@id='hp_availability_style_changes']//span[@class='prco-valign-middle-helper']")
+    List<WebElement> roomPriceList;
+
+    @FindBy(xpath = "//select[@class='hprt-nos-select js-hprt-nos-select']")
+    WebElement roomQuantityDropdownList;
+
     public void recommendedRoomsDisplayed() {
         if(recommendedRoomsSection.isDisplayed()){
             System.out.println("Recommended rooms section is displayed.");
@@ -46,17 +55,36 @@ public class RoomSelectionPage {
         }
     }
 
-    public void clickReserveYourSelectionButton() {
+    public void clickReserveYourSelectionButton(){
         genericActions.clickAction(reserveYourSelectionButton);
     }
 
-    public void clickReserveButton() {
+    public void clickReserveButton(){
+        genericActions.visibilityWaitAction(reserveButton);
         genericActions.clickAction(reserveButton);
     }
 
     public void navigateToBookingDetailsPage() {
+        genericActions.visibilityWaitAction(bookingDetailsPageTitle);
         if(genericActions.isDisplayedAction(bookingDetailsPageTitle)){
             System.out.println("Booking details page loaded successfully.");
         }
+    }
+
+    public void selectRoomWithLeastPrice(String roomCount) {
+        Integer leastPrice = Integer.MAX_VALUE;
+        int leastPriceIndex = -1;
+
+        for(int i=0; i<roomPriceList.size(); i++){
+            Integer price = Integer.parseInt(roomPriceList.get(i).getText().substring(2));
+            System.out.println("Room Price: " + price);
+            if(price < leastPrice){
+                leastPrice = price;
+                leastPriceIndex = i;
+            }
+        }
+        genericActions.visibilityWaitAction(driver.findElement(By.xpath("(//select[@class='hprt-nos-select js-hprt-nos-select'])[" + (leastPriceIndex+1) + "]")));
+        Select roomQuantityDropdown = new Select(driver.findElement(By.xpath("(//select[@class='hprt-nos-select js-hprt-nos-select'])[" + (leastPriceIndex+1) + "]")));
+        roomQuantityDropdown.selectByValue(roomCount);
     }
 }

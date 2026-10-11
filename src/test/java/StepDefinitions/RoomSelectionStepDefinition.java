@@ -28,13 +28,18 @@ public class RoomSelectionStepDefinition {
     }
     
     @Then("user confirms the room selection by clicking Reserve button")
-    public void user_confirms_the_room_selection_by_clicking_button() {
+    public void user_confirms_the_room_selection_by_clicking_button(){
         roomSelectionPage.clickReserveButton();
     }
 
     @And("user is navigated to booking details page")
     public void user_is_navigated_to_booking_details_page() {
         roomSelectionPage.navigateToBookingDetailsPage();
+    }
+
+    @Then("user selects the {string} with the least price from the hotel details page")
+    public void user_selects_the_room_with_the_least_price_from_the_hotel_details_page(String roomCount) {
+       roomSelectionPage.selectRoomWithLeastPrice(roomCount);
     }
 
 }

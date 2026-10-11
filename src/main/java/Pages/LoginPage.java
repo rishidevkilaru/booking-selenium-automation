@@ -1,9 +1,6 @@
 package Pages;
 
-import java.util.Iterator;
 import java.util.List;
-import java.util.Set;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -54,7 +51,8 @@ public class LoginPage {
      
     
     public void loginPageLoad() throws Exception{
-        //genericActions.clickAction(acceptCookies);
+        Thread.sleep(5000);
+        genericActions.clickAction(acceptCookies);
         genericActions.clickAction(signInOrRegister);
     }
 

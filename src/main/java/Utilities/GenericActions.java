@@ -14,7 +14,7 @@ public class GenericActions {
         this.driver = driver;
     }
 
-    public void waitAction(WebElement locator){
+    public void visibilityWaitAction(WebElement locator){
         if(locator!=null){
         WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(40));
         JavascriptExecutor js = (JavascriptExecutor) driver;
@@ -24,29 +24,29 @@ public class GenericActions {
     }
 
     public void sendKeysAction(WebElement locator,String value){
-        waitAction(locator);
+        visibilityWaitAction(locator);
         locator.click();
         locator.clear();
         locator.sendKeys(value);
     }
 
     public void clickAction(WebElement locator){
-        waitAction(locator);
+        visibilityWaitAction(locator);
         locator.click();
     }
 
     public String getTitleAction(WebElement locator){
-        waitAction(locator);
+        visibilityWaitAction(locator);
         return driver.getTitle();
     }
 
     public String getTextAction(WebElement locator){
-        waitAction(locator);
+        visibilityWaitAction(locator);
         return locator.getText();
     }
 
     public boolean isDisplayedAction(WebElement locator){
-        waitAction(locator);
+        visibilityWaitAction(locator);
         return locator.isDisplayed();
     }
 

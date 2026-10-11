@@ -36,4 +36,9 @@ public class HotelSelectionStepDefinition {
         hotelSelectionPage.hotelPageLoadCheck();
     }
 
+    @Then("user select hotel with the the least price")
+    public void user_select_hotel_with_the_the_least_price() {
+         hotelSelectionPage.selectHotelWithLeastPrice();
+    }
+
 }
