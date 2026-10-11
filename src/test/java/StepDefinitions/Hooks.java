@@ -13,13 +13,13 @@ public class Hooks {
         this.driver = testContextUtility.driverSetup();
     }
 
-    @AfterStep
-    public void slowDown() throws InterruptedException {
-        long delay = Long.getLong("stepDelayMs", 0);
-        if (delay > 0) {
-            Thread.sleep(delay);
-        }
-    }
+    // @AfterStep
+    // public void slowDown() throws InterruptedException {
+    //     long delay = Long.getLong("stepDelayMs", 0);
+    //     if (delay > 0) {
+    //         Thread.sleep(delay);
+    //     }
+    // }
 
     @Before
     public void setUp() throws Exception{

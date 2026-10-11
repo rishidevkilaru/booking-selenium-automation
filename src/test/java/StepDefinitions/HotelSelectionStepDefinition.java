@@ -31,7 +31,7 @@ public class HotelSelectionStepDefinition {
         hotelSelectionPage.clickHotelNameTitle(hotelName);
     }
 
-    @Then("user sees the hotel details page")
+    @Then("user lands on the hotel details page")
     public void user_sees_the_hotel_details_page() throws Exception {    
         hotelSelectionPage.hotelPageLoadCheck();
     }

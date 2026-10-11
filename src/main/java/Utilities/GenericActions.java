@@ -17,9 +17,9 @@ public class GenericActions {
     public void waitAction(WebElement locator){
         if(locator!=null){
         WebDriverWait  wait = new WebDriverWait(driver, Duration.ofSeconds(40));
-        wait.until(ExpectedConditions.visibilityOf(locator));
         JavascriptExecutor js = (JavascriptExecutor) driver;
         js.executeScript("arguments[0].scrollIntoView(true);", locator);
+        wait.until(ExpectedConditions.visibilityOf(locator));
         }
     }
 
@@ -43,6 +43,11 @@ public class GenericActions {
     public String getTextAction(WebElement locator){
         waitAction(locator);
         return locator.getText();
+    }
+
+    public boolean isDisplayedAction(WebElement locator){
+        waitAction(locator);
+        return locator.isDisplayed();
     }
 
 }

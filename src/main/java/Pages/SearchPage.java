@@ -2,7 +2,6 @@ package Pages;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -22,6 +21,9 @@ public class SearchPage {
         this.genericActions = new GenericActions(driver);
         PageFactory.initElements(driver, this);
     }
+
+    @FindBy(id = "searchbox-horizontal-destination-input")
+    WebElement destinationInput;
 
     @FindBy(xpath = "//button[span[@aria-label='Clear']]")
     WebElement clearDestinationField;
@@ -54,7 +56,8 @@ public class SearchPage {
     WebElement searchResultsText;
 
     public void enterDestination(String location) throws Exception{
-        genericActions.clickAction(clearDestinationField);
+        genericActions.clickAction(destinationInput);
+        destinationInput.clear();
         genericActions.sendKeysAction(enterDestinationField, location);
     }
 
