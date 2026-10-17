@@ -26,6 +26,9 @@ public class SearchPage {
     @FindBy(id = "searchbox-horizontal-destination-input")
     WebElement destinationInput;
 
+    @FindBy(xpath = "//div[div[@data-testid='autocomplete-result']]")
+    List<WebElement> destinationList;
+
     @FindBy(xpath = "//button[span[@aria-label='Clear']]")
     WebElement clearDestinationField;
 
@@ -58,9 +61,9 @@ public class SearchPage {
 
     public void enterDestination(String location) throws Exception{
         genericActions.clickAction(destinationInput);
-        Actions actions = new Actions(driver);
-        actions.moveToElement(destinationInput).click().perform();
+        genericActions.clickAction(clearDestinationField);
         genericActions.sendKeysAction(enterDestinationField, location);
+        //genericActions.clickAction(destinationList.get(0));
     }
 
     public void selectDates(String fromDate, String toDate, String fromMonth, String toMonth) {

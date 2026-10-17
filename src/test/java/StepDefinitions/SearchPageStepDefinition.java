@@ -11,10 +11,27 @@ public class SearchPageStepDefinition {
 
     SearchPage searchPage;
     PageObjects pageObjects;
+    TestContextUtility testContextUtility;
 
     public SearchPageStepDefinition(TestContextUtility testContextUtility){
         this.pageObjects = new PageObjects(testContextUtility);
         this.searchPage = pageObjects.searchPageObject();
+        this.testContextUtility = testContextUtility;
+    }
+
+    @When("user enter location in enter destination field")
+    public void user_enter_location_in_enter_destination_field() throws Exception{
+            searchPage.enterDestination(testContextUtility.getData("Location"));
+    }
+
+    @And("user select fromdate and todate and month as frommonth and tomonth")
+    public void user_select_fromdate_and_todate_and_month_as_frommonth_and_tomonth() {
+        searchPage.selectDates(testContextUtility.getData("FromDate"), testContextUtility.getData("ToDate"), testContextUtility.getData("FromMonth"), testContextUtility.getData("ToMonth"));
+    }
+
+    @And("user select number of guests by adults and children and rooms and children ages")
+    public void user_select_number_of_guests_by_adults_and_children_and_rooms_and_children_ages() throws Exception{
+        searchPage.selectOccupanctConfig(testContextUtility.getData("Adults"), testContextUtility.getData("Children"), testContextUtility.getData("Rooms"), testContextUtility.getData("Child1Age"), testContextUtility.getData("Child2Age"), testContextUtility.getData("Child3Age"), testContextUtility.getData("Child4Age"));
     }
 
     @When("user enter {string} in Enter destination field")

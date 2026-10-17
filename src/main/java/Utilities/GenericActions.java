@@ -25,8 +25,6 @@ public class GenericActions {
 
     public void sendKeysAction(WebElement locator,String value){
         visibilityWaitAction(locator);
-        locator.click();
-        locator.clear();
         locator.sendKeys(value);
     }
 
