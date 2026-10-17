@@ -27,7 +27,7 @@ public class RoomSelectionPage {
     @FindBy(xpath ="//a[span[contains(text(),'Reserve your selection')]]")
     WebElement reserveYourSelectionButton;
 
-    @FindBy(xpath ="//div[@class='hprt-reservation-cta']/button[span[contains(text(),'reserve')]]")
+    @FindBy(xpath ="((//div[ul[li[contains(text(),'It only takes 2 minutes')]]])[2]/preceding-sibling::div)[5]/button")
     WebElement reserveButton;
 
     @FindBy(id ="user-details-heading")
@@ -59,7 +59,7 @@ public class RoomSelectionPage {
         genericActions.clickAction(reserveYourSelectionButton);
     }
 
-    public void clickReserveButton(){
+    public void clickReserveButton() throws Exception{
         genericActions.visibilityWaitAction(reserveButton);
         genericActions.clickAction(reserveButton);
     }

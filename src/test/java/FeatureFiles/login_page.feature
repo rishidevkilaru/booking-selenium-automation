@@ -1,13 +1,23 @@
 Feature: Booking.com Login Page Functionality
 
-Scenario Outline: User login with Email Address
+Scenario Outline: User login with Input from excel sheet
 Given user is on login page
-When user enter emailaddress as "<EmailAddress>"
+And user loads test data for "<TestCaseId>" from sheet "LoginPageTestData"
+When user enter emailaddress
 Then user click on "Continue with Email" button
 Then user be logged into application successfully
 Examples:
-|EmailAddress|
-|rishidevkilaru2995@gmail.com|
+|TestCaseId|
+|TC001|
+
+# Scenario Outline: User login with Email Address
+# Given user is on login page
+# When user enter emailaddress as "<EmailAddress>"
+# Then user click on "Continue with Email" button
+# Then user be logged into application successfully
+# Examples:
+# |EmailAddress|
+# |rishidevkilaru2995@gmail.com|
 
 # @ContinueWithGoogleLogin
 # Scenario Outline: User login with Google account

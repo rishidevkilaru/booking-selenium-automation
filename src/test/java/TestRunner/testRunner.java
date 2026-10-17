@@ -18,6 +18,8 @@ import io.cucumber.testng.CucumberOptions;
 public class TestRunner extends AbstractTestNGCucumberTests{
     // mvn test -Dtest=TestRunner   -- This will run the test with the default configuration
     // mvn clean test -Dtest=TestRunner "-Dmaven.surefire.debug"     -- This will run the test in debug mode and you can attach the debugger to the process
+    // netstat -ano | findstr :5005
+    // taskkill /PID 5864 /F
     // mvn test -Dtest=TestRunner -DstepDelayMs=3000     -- This will add a delay of 3000 milliseconds after each step execution
 }
 

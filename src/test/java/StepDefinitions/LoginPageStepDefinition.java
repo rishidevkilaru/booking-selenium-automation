@@ -3,7 +3,9 @@ package StepDefinitions;
 import PageObjects.PageObjects;
 import Pages.LoginPage;
 import Pages.SearchPage;
+import Utilities.ExcelReader;
 import Utilities.TestContextUtility;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
@@ -13,9 +15,11 @@ public class LoginPageStepDefinition {
     PageObjects pageObjects;
     LoginPage loginPage;
     SearchPage searchPage;
+    TestContextUtility testContextUtility;
 
     public LoginPageStepDefinition(TestContextUtility testContextUtility){
         pageObjects = new PageObjects(testContextUtility);
+        this.testContextUtility = testContextUtility;
         this.loginPage = pageObjects.loginPageObject();
         this.searchPage = pageObjects.searchPageObject();
 
@@ -25,6 +29,16 @@ public class LoginPageStepDefinition {
     public void user_is_on_login_page() throws Exception{
         loginPage.loginPageLoad();
     }
+
+    @And("user loads test data for {string} from sheet {string}")
+    public void user_loads_test_data_from_sheet(String testCaseId, String sheetName) {
+        testContextUtility.setTestData(ExcelReader.getRowData(sheetName, testCaseId));
+    }
+
+    @When("user enter emailaddress")
+    public void user_enter_emailaddress() throws Exception{
+        loginPage.enterEmailAddress(testContextUtility.getData("ToEmailAddress"));
+}
 
     @When("user enter emailaddress as {string}")
     public void user_enter_email_address_as(String emailAddress) throws Exception{
