@@ -8,7 +8,6 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
 import Utilities.GenericActions;
-import org.openqa.selenium.interactions.Actions;
 
 public class RoomSelectionPage {
 
@@ -49,8 +48,8 @@ public class RoomSelectionPage {
         if(recommendedRoomsSection.isDisplayed()){
             System.out.println("Recommended rooms section is displayed.");
             for(int i=0; i<roomTypeList.size(); i++){
-                String count = roomsCountList.get(i).getText();
-                System.out.println("Recommended Room Type: " + roomTypeList.get(i).getText() + " (Count: " + count.substring(0,count.length()-2) + ")");
+                //String count = roomsCountList.get(i).getText();
+                System.out.println("Recommended Room Type: " + roomTypeList.get(i).getText());
             }
         }
     }

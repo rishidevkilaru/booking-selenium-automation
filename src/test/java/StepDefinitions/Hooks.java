@@ -3,7 +3,6 @@ package StepDefinitions;
 import org.openqa.selenium.WebDriver;
 import Utilities.TestContextUtility;
 import io.cucumber.java.After;
-import io.cucumber.java.AfterStep;
 import io.cucumber.java.Before;
 
 public class Hooks {

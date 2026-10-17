@@ -10,10 +10,17 @@ public class HotelSelectionStepDefinition {
 
     HotelSelectionPage hotelSelectionPage;
     PageObjects pageObjects;
+    TestContextUtility testContextUtility;
 
     public HotelSelectionStepDefinition(TestContextUtility testContextUtility) {
         this.pageObjects = new PageObjects(testContextUtility);
         this.hotelSelectionPage = pageObjects.hotelSelectionPageObject();
+        this.testContextUtility = testContextUtility;
+    }
+
+    @When("user select filters of PropertyRating, ReviewScore and MealPlan")
+    public void user_select_filters_of_propertyrating_reviewscore_and_mealplan() throws Exception{
+        hotelSelectionPage.selectFilters(testContextUtility.getData("PropertyRating"), testContextUtility.getData("ReviewScore"), testContextUtility.getData("MealPlan"));
     }
 
     @When("user select filters as {string} and {string} and {string}")
@@ -24,6 +31,11 @@ public class HotelSelectionStepDefinition {
     @Then("user sees list of hotels")
     public void user_sees_list_of_hotels() throws Exception{
         hotelSelectionPage.filteredHotelsLoadCheck();
+    }
+
+    @When("user select hotel by hotel name")
+    public void user_select_hotel_byhotel_name() {
+        hotelSelectionPage.clickHotelNameTitle(testContextUtility.getData("HotelName"));
     }
 
     @When("user select hotel by {string}")

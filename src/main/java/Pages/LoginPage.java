@@ -25,6 +25,9 @@ public class LoginPage {
     @FindBy(xpath = "//span[contains(text(),'Sign in or register')]")
     WebElement signInOrRegister;
 
+    @FindBy (xpath = "//div[@class='c1cb99b7ca']//button[@aria-label='Dismiss sign-in info.']")
+    WebElement dismissSignInInfo;
+
     @FindBy(id = "username")
     WebElement emailAddress;
 
@@ -53,7 +56,8 @@ public class LoginPage {
     public void loginPageLoad() throws Exception{
         Thread.sleep(5000);
         genericActions.clickAction(acceptCookies);
-        genericActions.clickAction(signInOrRegister);
+        //genericActions.clickAction(signInOrRegister);
+        genericActions.clickAction(dismissSignInInfo);
     }
 
     public void enterEmailAddress(String emailAddress) throws Exception{
