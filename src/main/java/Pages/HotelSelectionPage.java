@@ -20,19 +20,19 @@ public class HotelSelectionPage {
         PageFactory.initElements(driver, this);
     }
 
-    @FindBy(xpath = "(//legend[h2[span[contains(text(),'Property rating')]]]//following-sibling::div)[2]//div[@data-testid='filters-group-label-content']")
+    @FindBy(xpath = "(//legend[h2[span[contains(text(),'Property rating')]]]//following-sibling::div)[2]//div/label/span/div/div/div")
     List<WebElement> propertyRatingFilterText;
 
     @FindBy(xpath = "(//legend[h2[span[contains(text(),'Property rating')]]]//following-sibling::div)[2]//span[@class='c850687b9b']")
     List<WebElement> propertyRatingFilterCheckBox;
 
-    @FindBy(xpath = "//legend[h2[span[contains(text(),'Meals')]]]//following-sibling::div//div[@class='f5a6d1abf5']")
+    @FindBy(xpath = "//legend[h2[span[contains(text(),'Meals')]]]//following-sibling::div/div/label/span/div/div/div")
     List<WebElement> mealPlanFilterText;
 
     @FindBy(xpath = "//legend[h2[span[contains(text(),'Meals')]]]//following-sibling::div//span[@class='c850687b9b']")
     List<WebElement> mealPlanFilterCheckBox;
 
-    @FindBy(xpath = "//legend[h2[span[contains(text(),'Review score')]]]//following-sibling::div//div[@class='f5a6d1abf5']")
+    @FindBy(xpath = "//legend[h2[span[contains(text(),'Review score')]]]//following-sibling::div/div/label/span/div/div/div")
     List<WebElement> reviewScoreFilterText;
 
     @FindBy(xpath = "//legend[h2[span[contains(text(),'Review score')]]]//following-sibling::div//span[@class='c850687b9b']")
@@ -54,6 +54,7 @@ public class HotelSelectionPage {
     List<WebElement> hotelPriceList;
 
     public void selectFilters(String propertyRating, String reviewScore, String mealPlan) throws Exception{
+        System.out.println("PropertyRating is: "+propertyRating+", ReviewScore is: "+reviewScore+", MealPlan is: "+mealPlan);
         if(propertyRating!=null){
             for(int i=0;i<propertyRatingFilterText.size();i++){
                 if(genericActions.getTextAction(propertyRatingFilterText.get(i)).contains(propertyRating)){
@@ -62,7 +63,6 @@ public class HotelSelectionPage {
                 }
             }
         }
-        
         if(reviewScore!=null){
             for(int i=0;i<reviewScoreFilterText.size();i++){
                 if(genericActions.getTextAction(reviewScoreFilterText.get(i)).contains(reviewScore)){

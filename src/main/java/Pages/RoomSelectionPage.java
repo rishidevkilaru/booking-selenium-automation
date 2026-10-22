@@ -26,7 +26,10 @@ public class RoomSelectionPage {
     @FindBy(xpath ="//a[span[contains(text(),'Reserve your selection')]]")
     WebElement reserveYourSelectionButton;
 
-    @FindBy(xpath ="((//div[ul[li[contains(text(),'It only takes 2 minutes')]]])[2]/preceding-sibling::div)[5]/button")
+    @FindBy(xpath ="(//span[contains(text(),'See availability')])[1]")
+    WebElement seeAvalabilityButton;
+
+    @FindBy(xpath ="(//div[ul[li[contains(text(),'It only takes 2 minutes')]]]/preceding-sibling::div)[5]/button")
     WebElement reserveButton;
 
     @FindBy(id ="user-details-heading")
@@ -54,17 +57,21 @@ public class RoomSelectionPage {
         }
     }
 
-    public void clickReserveYourSelectionButton(){
+    public void clickReserveYourSelectionButton() throws Exception{
+        Thread.sleep(1000);
         genericActions.clickAction(reserveYourSelectionButton);
+        System.out.println("Reserve your selection button is clicked.");
+        // genericActions.clickAction(seeAvalabilityButton);
+        // System.out.println("See availability button is displayed and clicked.");
     }
 
     public void clickReserveButton() throws Exception{
-        genericActions.visibilityWaitAction(reserveButton);
+        System.out.println("Reserve button is displayed.");
         genericActions.clickAction(reserveButton);
+        Thread.sleep(4000);
     }
 
     public void navigateToBookingDetailsPage() {
-        genericActions.visibilityWaitAction(bookingDetailsPageTitle);
         if(genericActions.isDisplayedAction(bookingDetailsPageTitle)){
             System.out.println("Booking details page loaded successfully.");
         }

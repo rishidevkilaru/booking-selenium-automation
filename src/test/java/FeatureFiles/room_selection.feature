@@ -3,8 +3,11 @@ Feature: This feature file is used to test the room selection functionality of t
 Scenario Outline: User select hotel from the results from search page using Excel test data
 Given user is on login page
 And user loads test data for "<TestCaseId>" from sheet "RoomSelectionTestData"
+When user enter emailaddress
+Then user click on "Continue with Email" button
+Then user be logged into application successfully
 When user enter location in enter destination field
-And user select fromdate and todate and month as frommonth and tomonth
+And user select fromdate and todate and month as frommonthyear and tomonthyear
 And user select number of guests by adults and children and rooms and children ages
 And user click on "Search" button
 Then user sees the list of hotels for the given location

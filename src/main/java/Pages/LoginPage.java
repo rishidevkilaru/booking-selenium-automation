@@ -56,8 +56,8 @@ public class LoginPage {
     public void loginPageLoad() throws Exception{
         Thread.sleep(5000);
         genericActions.clickAction(acceptCookies);
-        //genericActions.clickAction(signInOrRegister);
-        genericActions.clickAction(dismissSignInInfo);
+        genericActions.clickAction(signInOrRegister);
+        //genericActions.clickAction(dismissSignInInfo);
     }
 
     public void enterEmailAddress(String emailAddress) throws Exception{

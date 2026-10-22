@@ -23,7 +23,7 @@ public class RoomSelectionStepDefinition {
     }
 
     @Then("user click on Reserve Selection button")
-    public void user_click_on_reserve_your_selection_button() {
+    public void user_click_on_reserve_your_selection_button() throws Exception{
         roomSelectionPage.clickReserveYourSelectionButton();
     }
     

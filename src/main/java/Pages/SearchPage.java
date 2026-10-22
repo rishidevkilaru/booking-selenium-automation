@@ -59,18 +59,29 @@ public class SearchPage {
     WebElement searchResultsText;
 
     public void enterDestination(String location) throws Exception{
-        genericActions.clickAction(destinationInput);
-        //genericActions.clickAction(clearDestinationField);
-        genericActions.sendKeysAction(enterDestinationField, location);
-        //genericActions.clickAction(destinationList.get(0));
+        String existingDestText = driver.findElement(By.id("searchbox-horizontal-destination-input")).getAttribute("value");
+        if(existingDestText!=null && !existingDestText.isEmpty()){
+            if(existingDestText.equalsIgnoreCase(location)){
+                System.out.println("Destination field already has the required location.");
+            }
+            else{
+                genericActions.clickAction(clearDestinationField);
+                genericActions.sendKeysAction(enterDestinationField, location);
+                System.out.println("Destination field cleared and new location entered.");
+            }
+        }
+        else{
+            genericActions.sendKeysAction(enterDestinationField, location);
+            System.out.println("Destination field is empty and new location entered.");
+        }
     }
 
-    public void selectDates(String fromDate, String toDate, String fromMonth, String toMonth) {
+    public void selectDates(String fromDate, String toDate, String fromMonthYear, String toMonthYear) {
         genericActions.clickAction(selectDates);
         boolean flag1 = true;
         boolean flag2 = true;
         while(flag1){
-            if(calenderMonthList.get(0).getText().contains(fromMonth)){
+            if(calenderMonthList.get(0).getText().equalsIgnoreCase(fromMonthYear)){
                 for(int j=0;j<dateList.size();j++){
                     if(dateList.get(j).getText().equals(fromDate)){
                         dateList.get(j).click();
@@ -86,7 +97,7 @@ public class SearchPage {
         }
 
         while(flag2){
-            if(calenderMonthList.get(0).getText().contains(toMonth)){
+            if(calenderMonthList.get(0).getText().equalsIgnoreCase(toMonthYear)){
             for(int j=0;j<dateList.size();j++){
                 if(dateList.get(j).getText().equals(toDate)){
                     dateList.get(j).click();
