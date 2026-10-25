@@ -1,5 +1,8 @@
 package Pages;
 
+import java.time.format.DateTimeFormatter;
+import java.time.YearMonth;
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
 import org.openqa.selenium.By;
@@ -46,6 +49,9 @@ public class SearchPage {
     @FindBy(xpath = "//div[@class='d7bd90e008']/child::table/tbody/tr/td")
     List<WebElement> dateList;
 
+    @FindBy(xpath = "//button[@aria-label='Previous month']")
+    WebElement previousMonthButton;
+
     @FindBy(xpath = "//button[@aria-label='Next month']")
     WebElement nextMonthButton;
 
@@ -80,8 +86,13 @@ public class SearchPage {
         genericActions.clickAction(selectDates);
         boolean flag1 = true;
         boolean flag2 = true;
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH);
+        YearMonth givenFromYearMonth = YearMonth.parse(fromMonthYear, dtf);
+        YearMonth givenToYearMonth = YearMonth.parse(toMonthYear, dtf);
+
         while(flag1){
-            if(calenderMonthList.get(0).getText().equalsIgnoreCase(fromMonthYear)){
+            YearMonth currentFromYearMonth = YearMonth.parse(calenderMonthList.get(0).getText(), dtf);
+            if(givenFromYearMonth.equals(currentFromYearMonth)){
                 for(int j=0;j<dateList.size();j++){
                     if(dateList.get(j).getText().equals(fromDate)){
                         dateList.get(j).click();
@@ -91,23 +102,30 @@ public class SearchPage {
                     }
                 }
             }
-            else{
+            else if(givenFromYearMonth.isBefore(currentFromYearMonth)){
+                genericActions.clickAction(previousMonthButton);
+            }
+            else if(givenFromYearMonth.isAfter(currentFromYearMonth)){
                 genericActions.clickAction(nextMonthButton);
             }
         }
 
         while(flag2){
-            if(calenderMonthList.get(0).getText().equalsIgnoreCase(toMonthYear)){
-            for(int j=0;j<dateList.size();j++){
-                if(dateList.get(j).getText().equals(toDate)){
-                    dateList.get(j).click();
-                    System.out.println("Selected to date clicked");
-                    flag2=false;
-                    break;
+            YearMonth currentToYearMonth = YearMonth.parse(calenderMonthList.get(0).getText(), dtf);
+            if(givenToYearMonth.equals(currentToYearMonth)){
+                for(int j=0;j<dateList.size();j++){
+                    if(dateList.get(j).getText().equals(toDate)){
+                        dateList.get(j).click();
+                        System.out.println("Selected to date clicked");
+                        flag2=false;
+                        break;
+                    }
                 }
             }
-        }
-            else{
+            else if(givenToYearMonth.isBefore(currentToYearMonth)){
+                genericActions.clickAction(previousMonthButton);
+            }
+            else if(givenToYearMonth.isAfter(currentToYearMonth)){
                 genericActions.clickAction(nextMonthButton);
             }
         }

@@ -24,8 +24,8 @@ public class SearchPageStepDefinition {
             searchPage.enterDestination(testContextUtility.getData("Location"));
     }
 
-    @And("user select fromdate and todate and month as frommonthyear and tomonthyear")
-    public void user_select_fromdate_and_todate_and_month_as_frommonthyear_and_tomonthyear() {
+    @And("user select fromdate and todate and month as fromMonthYear and toMonthYear")
+    public void user_select_fromdate_and_todate_and_month_as_fromMonthYear_and_toMonthYear() {
         searchPage.selectDates(testContextUtility.getData("FromDate"), testContextUtility.getData("ToDate"), testContextUtility.getData("FromMonthYear"), testContextUtility.getData("ToMonthYear"));
     }
 
@@ -40,8 +40,8 @@ public class SearchPageStepDefinition {
     }
 
     @And("user select dates as {string} and {string} and month as {string} and {string}")
-    public void user_select_dates(String fromDate, String toDate, String fromMonth, String toMonth) {
-        searchPage.selectDates(fromDate, toDate, fromMonth, toMonth);
+    public void user_select_dates(String fromDate, String toDate, String fromMonthYear, String toMonthYear) {
+        searchPage.selectDates(fromDate, toDate, fromMonthYear, toMonthYear);
     }
 
     @And("user select number of guests by {string} and {string} and Rooms by {string} and children ages as {string} and {string} and {string} and {string}")

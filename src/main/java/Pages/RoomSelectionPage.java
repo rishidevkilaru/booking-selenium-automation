@@ -61,7 +61,7 @@ public class RoomSelectionPage {
         Thread.sleep(1000);
         genericActions.clickAction(reserveYourSelectionButton);
         System.out.println("Reserve your selection button is clicked.");
-        // genericActions.clickAction(seeAvalabilityButton);
+        genericActions.clickAction(seeAvalabilityButton);
         // System.out.println("See availability button is displayed and clicked.");
     }
 
