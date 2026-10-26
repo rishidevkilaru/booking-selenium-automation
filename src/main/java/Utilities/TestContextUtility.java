@@ -1,21 +1,47 @@
 package Utilities;
 
+import java.io.FileInputStream;
 import java.util.HashMap;
 import java.util.Map;
-
+import java.util.Properties;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.ie.InternetExplorerDriver;
 
 public class TestContextUtility {
 
     public WebDriver driver;
     private Map<String, String> testData = new HashMap<>();
+    Properties properties;
 
-    public WebDriver driverSetup(){
-        System.setProperty("webdriver.chrome.driver","D:\\My Learnings\\Selenium+Cucumber+Java\\Booking.com_Selenium_Practice\\booking_app_selenium_practice\\src\\main\\java\\Drivers\\chromedriver.exe");
-        driver = new ChromeDriver();
-        driver.manage().window().maximize();
-        return driver;
+    public WebDriver driverSetup() throws Exception{
+        String browser = properties().getProperty("browser");
+        if(browser.equalsIgnoreCase("Chrome")){
+            System.setProperty("webdriver.chrome.driver",System.getProperty("user.dir")+"\\src\\main\\java\\Drivers\\chromedriver.exe");
+            driver = new ChromeDriver();
+            driver.manage().window().maximize();
+            return driver;
+        }
+        else if(browser.equalsIgnoreCase("firefox")){
+            System.setProperty("webdriver.firefox.driver","D:\\My Learnings\\Selenium+Cucumber+Java\\Booking.com_Selenium_Practice\\booking_app_selenium_practice\\src\\main\\java\\Drivers\\geckodriver.exe");
+            driver = new FirefoxDriver();
+            driver.manage().window().maximize();
+            return driver;
+        }
+        else{
+            System.setProperty("webdriver.ie.driver","D:\\My Learnings\\Selenium+Cucumber+Java\\Booking.com_Selenium_Practice\\booking_app_selenium_practice\\src\\main\\java\\Drivers\\chromedriver.exe");
+            driver = new InternetExplorerDriver();
+            driver.manage().window().maximize();
+            return driver;
+        } 
+    }
+
+    public Properties properties() throws Exception{
+        FileInputStream fis1 = new FileInputStream(System.getProperty("user.dir")+"\\src\\test\\resources\\configuration.properties");
+        this.properties = new Properties();
+        properties.load(fis1);
+        return properties;
     }
 
     //Below 3 methods are to GET and SET the test data from the excel.

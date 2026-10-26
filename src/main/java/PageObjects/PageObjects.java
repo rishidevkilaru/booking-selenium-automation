@@ -1,7 +1,6 @@
 package PageObjects;
 
 import org.openqa.selenium.WebDriver;
-
 import Pages.HotelSelectionPage;
 import Pages.LoginPage;
 import Pages.SearchPage;

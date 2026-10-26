@@ -1,6 +1,6 @@
 Feature: This feature file is used to test the room selection functionality of the application
 
-Scenario Outline: User select hotel from the results from search page using Excel test data
+Scenario Outline: User select room from the results from search page using Excel test data
 Given user is on login page
 And user loads test data for "<TestCaseId>" from sheet "RoomSelectionTestData"
 When user enter emailaddress
