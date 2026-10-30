@@ -71,7 +71,7 @@ public class HotelSelectionPage {
                 }
             }
         }
-        if(mealPlan!=null){
+        if(mealPlan!=null && mealPlan.contains("All")){
             for(int i=0;i<mealPlanFilterText.size();i++){
                 if(genericActions.getTextAction(mealPlanFilterText.get(i)).contains(mealPlan)){
                     genericActions.clickAction(mealPlanFilterCheckBox.get(i));

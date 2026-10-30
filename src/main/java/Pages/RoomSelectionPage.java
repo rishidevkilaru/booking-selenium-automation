@@ -29,7 +29,7 @@ public class RoomSelectionPage {
     @FindBy(xpath ="(//span[contains(text(),'See availability')])[1]")
     WebElement seeAvalabilityButton;
 
-    @FindBy(xpath ="(//div[ul[li[contains(text(),'It only takes 2 minutes')]]]/preceding-sibling::div)[5]/button")
+    @FindBy(xpath ="//div[ul[li[contains(text(),'It only takes 2 minutes')]]]/preceding-sibling::div//button")
     WebElement reserveButton;
 
     @FindBy(id ="user-details-heading")

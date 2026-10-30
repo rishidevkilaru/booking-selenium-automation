@@ -1,13 +1,15 @@
 package TestRunner;
 
+import org.testng.annotations.DataProvider;
+
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "src/test/java/Featurefiles/room_selection.feature",
+    features = "src/test/java/Featurefiles",
     glue = "StepDefinitions",
     monochrome = true,
-    tags = "",
+    tags = "@Regression",
     plugin = {
         "pretty",
         "html:target/cucumber-reports/cucumber-pretty.html",
@@ -16,6 +18,13 @@ import io.cucumber.testng.CucumberOptions;
 )
 
 public class TestRunner extends AbstractTestNGCucumberTests{
+
+    //this is the only method needed to run the tests in parallel if we have multiple testcases
+    @DataProvider(parallel = true) //this boolean value will make sure if tests are to be run in parallel or not 
+    public Object[][] scenariosRun(){
+        return super.scenarios();
+    }
+
     // mvn clean test -Dtest=TestRunner   -- This will run the test with the default configuration
     // mvn clean test -Dtest=TestRunner "-Dmaven.surefire.debug"     -- This will run the test in debug mode and you can attach the debugger to the process
     // netstat -ano | findstr :5005

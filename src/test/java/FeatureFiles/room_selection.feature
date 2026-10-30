@@ -1,5 +1,6 @@
 Feature: This feature file is used to test the room selection functionality of the application
 
+@Regression
 Scenario Outline: User select room from the results from search page using Excel test data
 Given user is on login page
 And user loads test data for "<TestCaseId>" from sheet "RoomSelectionTestData"
@@ -22,6 +23,7 @@ And user is navigated to booking details page
 Examples:
 |TestCaseId|
 |TC001|
+#|TC002|
 
 # Background: User login, search for hotels by location and select the rooms in the selected hotel
 # Given user is on login page
