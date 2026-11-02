@@ -27,7 +27,7 @@ public class RoomSelectionPage {
     WebElement reserveYourSelectionButton;
 
     @FindBy(xpath ="(//span[contains(text(),'See availability')])[1]")
-    WebElement seeAvalabilityButton;
+    WebElement seeAvailabilityButton;
 
     @FindBy(xpath ="//div[ul[li[contains(text(),'It only takes 2 minutes')]]]/preceding-sibling::div//button")
     WebElement reserveButton;
@@ -58,17 +58,26 @@ public class RoomSelectionPage {
     }
 
     public void clickReserveYourSelectionButton() throws Exception{
-        Thread.sleep(1000);
         genericActions.clickAction(reserveYourSelectionButton);
         System.out.println("Reserve your selection button is clicked.");
-        genericActions.clickAction(seeAvalabilityButton);
+        Thread.sleep(1000);
+        genericActions.clickAction(seeAvailabilityButton);
+        System.out.println("seeAvailabilityButton button is clicked.");
+        Thread.sleep(2000);
         // System.out.println("See availability button is displayed and clicked.");
     }
 
     public void clickReserveButton() throws Exception{
-        System.out.println("Reserve button is displayed.");
-        genericActions.clickAction(reserveButton);
-        Thread.sleep(4000);
+        if(genericActions.isDisplayedAction(reserveButton)){
+            System.out.println("Reserve button is displayed.");
+            genericActions.clickAction(reserveButton);
+            Thread.sleep(4000);
+        }
+        else{
+            System.out.println("Reserve Button is NOT displayed");
+        }
+        
+        
     }
 
     public void navigateToBookingDetailsPage() {

@@ -1,7 +1,6 @@
 package TestRunner;
 
 import org.testng.annotations.DataProvider;
-
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
@@ -12,8 +11,10 @@ import io.cucumber.testng.CucumberOptions;
     tags = "@Regression",
     plugin = {
         "pretty",
-        "html:target/cucumber-reports/cucumber-pretty.html",
-        "json:target/cucumber-reports/CucumberTestReport.json"
+        "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
+        "rerun:test-output-failed/Screenshots/failedScenarios.txt"
+        //"html:target/cucumber-reports/cucumber-pretty.html",
+        //"json:target/cucumber-reports/CucumberTestReport.json",
     }
 )
 
