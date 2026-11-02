@@ -1,6 +1,8 @@
 package Pages;
 
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -12,6 +14,7 @@ public class LoginPage {
 
     WebDriver driver;
     GenericActions genericActions;
+    private static final Logger log = LogManager.getLogger(LoginPage.class);
 
     public LoginPage(WebDriver driver){
         this.driver = driver;
@@ -54,30 +57,29 @@ public class LoginPage {
      
     
     public void loginPageLoad() throws Exception{
-        Thread.sleep(5000);
-        genericActions.clickAction(acceptCookies);
-        genericActions.clickAction(signInOrRegister);
+        genericActions.clickAction(acceptCookies,acceptCookies.getText());
+        genericActions.clickAction(signInOrRegister,signInOrRegister.getText());
         //genericActions.clickAction(dismissSignInInfo);
     }
 
     public void enterEmailAddress(String emailAddress) throws Exception{
         genericActions.sendKeysAction(this.emailAddress, emailAddress);
+        log.info("Email Address is entered");
     }
 
     public void titleCheck() throws Exception{
         String title = genericActions.getTitleAction(pageTitle);
-        System.out.println("Title of the page is: "+title);
+        log.info("Title of the page is: "+title);
         if(title.contains("Booking.com")){
-            System.out.println("User is logged in successfully");
+            log.info("User is logged in successfully");
         }
         else{
-            System.out.println("User is NOT logged in successfully");
+            log.info("User is NOT logged in successfully");
         }
     }
 
     public void clickLoginButton() throws Exception{
-        genericActions.clickAction(continueWithEmailButton);
-        Thread.sleep(25000); //This wait is to handle confirm human page and otp enter page. Thesee 2 steps must be done manually     
+        genericActions.clickAction(continueWithEmailButton, continueWithEmailButton.getText());
     }
 
     // public void clickGoogleLoginLink() throws Exception{

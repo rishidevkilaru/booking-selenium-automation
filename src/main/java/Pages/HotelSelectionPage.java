@@ -3,6 +3,9 @@ package Pages;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -13,6 +16,7 @@ public class HotelSelectionPage {
 
     WebDriver driver;
     GenericActions genericActions;
+    private static final Logger log = LogManager.getLogger(HotelSelectionPage.class);
 
     public HotelSelectionPage(WebDriver driver) {
         this.driver = driver;
@@ -54,11 +58,11 @@ public class HotelSelectionPage {
     List<WebElement> hotelPriceList;
 
     public void selectFilters(String propertyRating, String reviewScore, String mealPlan) throws Exception{
-        System.out.println("PropertyRating is: "+propertyRating+", ReviewScore is: "+reviewScore+", MealPlan is: "+mealPlan);
+        log.info("PropertyRating is: "+propertyRating+", ReviewScore is: "+reviewScore+", MealPlan is: "+mealPlan);
         if(propertyRating!=null){
             for(int i=0;i<propertyRatingFilterText.size();i++){
                 if(genericActions.getTextAction(propertyRatingFilterText.get(i)).contains(propertyRating)){
-                    genericActions.clickAction(propertyRatingFilterCheckBox.get(i));
+                    genericActions.clickAction(propertyRatingFilterCheckBox.get(i), propertyRatingFilterCheckBox.get(i).getText());
                     break;
                 }
             }
@@ -66,7 +70,7 @@ public class HotelSelectionPage {
         if(reviewScore!=null){
             for(int i=0;i<reviewScoreFilterText.size();i++){
                 if(genericActions.getTextAction(reviewScoreFilterText.get(i)).contains(reviewScore)){
-                    genericActions.clickAction(reviewScoreFilterCheckBox.get(i));
+                    genericActions.clickAction(reviewScoreFilterCheckBox.get(i), reviewScoreFilterCheckBox.get(i).getText());
                     break;
                 }
             }
@@ -74,7 +78,7 @@ public class HotelSelectionPage {
         if(mealPlan!=null && mealPlan.contains("All")){
             for(int i=0;i<mealPlanFilterText.size();i++){
                 if(genericActions.getTextAction(mealPlanFilterText.get(i)).contains(mealPlan)){
-                    genericActions.clickAction(mealPlanFilterCheckBox.get(i));
+                    genericActions.clickAction(mealPlanFilterCheckBox.get(i), mealPlanFilterCheckBox.get(i).getText());
                     break;
                 }
             }
@@ -82,14 +86,13 @@ public class HotelSelectionPage {
     }
 
     public void filteredHotelsLoadCheck() throws Exception{
-        Thread.sleep(1500);
-        System.out.println(genericActions.getTextAction(hotelNamesTitleList.get(0)));
+        log.info(genericActions.getTextAction(hotelNamesTitleList.get(0)));
     }
 
     public void clickHotelNameTitle(String hotelName) {
         for(int i=0;i<hotelNamesTitleList.size();i++){
             if(genericActions.getTextAction(hotelNamesTitleList.get(i)).equalsIgnoreCase(hotelName)){
-                genericActions.clickAction(hotelNamesTitleList.get(i));
+                genericActions.clickAction(hotelNamesTitleList.get(i), hotelNamesTitleList.get(i).getText());
                 break;
             }
         }
@@ -101,7 +104,7 @@ public class HotelSelectionPage {
         String parentWindow = windows.next();
         String childWindow = windows.next();
         driver.switchTo().window(childWindow);
-        System.out.println(genericActions.getTextAction(hotelOverviewTabView));
+        log.info(genericActions.getTextAction(hotelOverviewTabView));
     }
 
     public void selectHotelWithLeastPrice(){
@@ -109,14 +112,14 @@ public class HotelSelectionPage {
         int leastPrice = Integer.MAX_VALUE;
         for(int i=0;i<hotelPriceList.size();i++){
             int price = Integer.parseInt(hotelPriceList.get(i).getText().substring(2).replaceAll(",",""));
-            System.out.println("Hotel name is: "+genericActions.getTextAction(hotelNamesTitleList.get(i))+"and price is: "+ price);
+            log.info("Hotel name is: "+genericActions.getTextAction(hotelNamesTitleList.get(i))+"and price is: "+ price);
             if(price < leastPrice){
                 leastPrice = price;
                 leastPriceIndex = i;
             }
         }
         System.out.println("Hotel Least price is: "+ leastPrice);
-        genericActions.clickAction(hotelNamesTitleList.get(leastPriceIndex));
+        genericActions.clickAction(hotelNamesTitleList.get(leastPriceIndex), hotelNamesTitleList.get(leastPriceIndex).getText());
     }
 
 }

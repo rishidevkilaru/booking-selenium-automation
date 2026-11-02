@@ -1,6 +1,8 @@
 package Pages;
 
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -13,6 +15,7 @@ public class RoomSelectionPage {
 
     WebDriver driver;
     GenericActions genericActions;
+    private static final Logger log = LogManager.getLogger(RoomSelectionPage.class);
 
     public RoomSelectionPage(WebDriver driver) {
         this.driver = driver;
@@ -49,32 +52,26 @@ public class RoomSelectionPage {
 
     public void recommendedRoomsDisplayed() {
         if(recommendedRoomsSection.isDisplayed()){
-            System.out.println("Recommended rooms section is displayed.");
+            log.info("Recommended rooms section is displayed.");
             for(int i=0; i<roomTypeList.size(); i++){
                 //String count = roomsCountList.get(i).getText();
-                System.out.println("Recommended Room Type: " + roomTypeList.get(i).getText());
+                log.info("Recommended Room Type: " + roomTypeList.get(i).getText());
             }
         }
     }
 
     public void clickReserveYourSelectionButton() throws Exception{
-        genericActions.clickAction(reserveYourSelectionButton);
-        System.out.println("Reserve your selection button is clicked.");
-        Thread.sleep(1000);
-        genericActions.clickAction(seeAvailabilityButton);
-        System.out.println("seeAvailabilityButton button is clicked.");
-        Thread.sleep(2000);
-        // System.out.println("See availability button is displayed and clicked.");
+        genericActions.clickAction(reserveYourSelectionButton, reserveYourSelectionButton.getText());
+        genericActions.clickAction(seeAvailabilityButton, seeAvailabilityButton.getText());
     }
 
     public void clickReserveButton() throws Exception{
         if(genericActions.isDisplayedAction(reserveButton)){
-            System.out.println("Reserve button is displayed.");
-            genericActions.clickAction(reserveButton);
-            Thread.sleep(4000);
+            log.info("Reserve button is displayed.");
+            genericActions.clickAction(reserveButton, reserveButton.getText());
         }
         else{
-            System.out.println("Reserve Button is NOT displayed");
+            log.info("Reserve Button is NOT displayed");
         }
         
         
@@ -82,7 +79,7 @@ public class RoomSelectionPage {
 
     public void navigateToBookingDetailsPage() {
         if(genericActions.isDisplayedAction(bookingDetailsPageTitle)){
-            System.out.println("Booking details page loaded successfully.");
+            log.info("Booking details page loaded successfully.");
         }
     }
 
@@ -92,7 +89,7 @@ public class RoomSelectionPage {
 
         for(int i=0; i<roomPriceList.size(); i++){
             Integer price = Integer.parseInt(roomPriceList.get(i).getText().substring(2));
-            System.out.println("Room Price: " + price);
+            log.info("Room Price: " + price);
             if(price < leastPrice){
                 leastPrice = price;
                 leastPriceIndex = i;

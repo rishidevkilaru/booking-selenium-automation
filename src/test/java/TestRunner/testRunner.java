@@ -12,7 +12,7 @@ import io.cucumber.testng.CucumberOptions;
     plugin = {
         "pretty",
         "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
-        "rerun:test-output-failed/Screenshots/failedScenarios.txt"
+        "rerun:test-output-failed/failedScenarios.txt"
         //"html:target/cucumber-reports/cucumber-pretty.html",
         //"json:target/cucumber-reports/CucumberTestReport.json",
     }

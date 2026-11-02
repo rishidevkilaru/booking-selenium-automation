@@ -5,19 +5,21 @@ import java.time.YearMonth;
 import java.util.Locale;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.Select;
-
 import Utilities.GenericActions;
 
 public class SearchPage {
 
     WebDriver driver;
     GenericActions genericActions;
+    private static final Logger log = LogManager.getLogger(SearchPage.class);
 
     public SearchPage(WebDriver driver){
         this.driver = driver;
@@ -68,22 +70,22 @@ public class SearchPage {
         String existingDestText = driver.findElement(By.id("searchbox-horizontal-destination-input")).getAttribute("value");
         if(existingDestText!=null && !existingDestText.isEmpty()){
             if(existingDestText.equalsIgnoreCase(location)){
-                System.out.println("Destination field already has the required location.");
+                log.info("Destination field already has the required location.");
             }
             else{
-                genericActions.clickAction(clearDestinationField);
+                genericActions.clickAction(clearDestinationField, "clearDestination");
                 genericActions.sendKeysAction(enterDestinationField, location);
-                System.out.println("Destination field cleared and new location entered.");
+                log.info("Destination field cleared and new location entered.");
             }
         }
         else{
             genericActions.sendKeysAction(enterDestinationField, location);
-            System.out.println("Destination field is empty and new location entered.");
+            log.info("Destination field is empty and new location entered.");
         }
     }
 
     public void selectDates(String fromDate, String toDate, String fromMonthYear, String toMonthYear) {
-        genericActions.clickAction(selectDates);
+        genericActions.clickAction(selectDates, selectDates.getText());
         boolean flag1 = true;
         boolean flag2 = true;
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("MMMM yyyy", Locale.ENGLISH);
@@ -96,17 +98,17 @@ public class SearchPage {
                 for(int j=0;j<dateList.size();j++){
                     if(dateList.get(j).getText().equals(fromDate)){
                         dateList.get(j).click();
-                        System.out.println("Selected from date clicked");
+                        log.info("Selected from date clicked");
                         flag1=false;
                         break;
                     }
                 }
             }
             else if(givenFromYearMonth.isBefore(currentFromYearMonth)){
-                genericActions.clickAction(previousMonthButton);
+                genericActions.clickAction(previousMonthButton, previousMonthButton.getText());
             }
             else if(givenFromYearMonth.isAfter(currentFromYearMonth)){
-                genericActions.clickAction(nextMonthButton);
+                genericActions.clickAction(nextMonthButton, nextMonthButton.getText());
             }
         }
 
@@ -123,16 +125,16 @@ public class SearchPage {
                 }
             }
             else if(givenToYearMonth.isBefore(currentToYearMonth)){
-                genericActions.clickAction(previousMonthButton);
+                genericActions.clickAction(previousMonthButton, previousMonthButton.getText());
             }
             else if(givenToYearMonth.isAfter(currentToYearMonth)){
-                genericActions.clickAction(nextMonthButton);
+                genericActions.clickAction(nextMonthButton, nextMonthButton.getText());
             }
         }
     }
 
     public void selectOccupanctConfig(String adults, String children, String rooms, String child1Age, String child2Age, String child3Age, String child4Age) throws Exception{
-        genericActions.clickAction(occupancyConfigButton);
+        genericActions.clickAction(occupancyConfigButton, "OccupancyConfiguration field");
         int adultCount = Integer.parseInt(adultsChildrenRoomsList.get(0).getText());
         int childrenCount = Integer.parseInt(adultsChildrenRoomsList.get(1).getText());
         int roomCount = Integer.parseInt(adultsChildrenRoomsList.get(2).getText());
@@ -173,7 +175,7 @@ public class SearchPage {
                 Select childAgeDropdown = new Select(driver.findElement(By.xpath("(//select[@name='age'])["+(c+1)+"]")));
                 childAgeDropdown.selectByValue(String.valueOf(childAges.get(c)));
                 System.out.println("Child "+(c+1)+" age selected which is "+String.valueOf(childAges.get(c)));
-                genericActions.clickAction(occupancyConfigButton);
+                genericActions.clickAction(occupancyConfigButton, "Again OccupancyConfiguration field");
                 //Thread.sleep(1000);
             }
         }
@@ -194,17 +196,16 @@ public class SearchPage {
     }
 
     public void clickSearchButton(){
-        genericActions.clickAction(searchButton);
+        genericActions.clickAction(searchButton, searchButton.getText());
     }
 
     public void verifySearchResults() throws Exception{
-        Thread.sleep(2000);
         String searchResults = genericActions.getTextAction(searchResultsText);
        if(searchResults.toLowerCase().contains("properties found")){
-            System.out.println("Search results are displayed for the given location");
+            log.info("Search results are displayed for the given location");
         }
         else{
-            System.out.println("Search results are NOT displayed for the given location");
+            log.info("Search results are NOT displayed for the given location");
         }
     }
 
