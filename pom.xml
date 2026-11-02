@@ -20,7 +20,7 @@
 
   <dependencies>
 
-    <!-- Source: https://mvnrepository.com/artifact/io.cucumber/cucumber-java -->
+    <!-- THis dependency is to import all cucumber related jars -->
     <dependency>
       <groupId>io.cucumber</groupId>
       <artifactId>cucumber-java</artifactId>
@@ -28,7 +28,7 @@
       <scope>compile</scope>
     </dependency>
 
-    <!-- Source: https://mvnrepository.com/artifact/io.cucumber/cucumber-testng -->
+    <!-- This dependency is to integrate testng to cucumber -->
     <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-testng</artifactId>
@@ -36,40 +36,108 @@
         <scope>compile</scope>
     </dependency>
 
-    <!-- Source: https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java -->
+    <!-- This dependency is to import all testng related jars -->
     <dependency>
-        <groupId>org.seleniumhq.selenium</groupId>
-        <artifactId>selenium-java</artifactId>
-        <version>4.45.0</version>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.10.2</version>
         <scope>compile</scope>
     </dependency>
 
-    <!-- Source: https://mvnrepository.com/artifact/io.cucumber/cucumber-picocontainer -->
+    <!-- This dependency is to import all junit related jars -->
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.13.2</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- This dependency is to perform excel reader functionalities -->
+    <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>5.2.5</version>
+    </dependency>
+
+    <!-- This dependency is to import selenium related jars -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.51.0</version>
+        <scope>compile</scope>
+    </dependency>
+
+    <!-- This dependency is to support webdrivermanager to find the latest driver file directly on every run -->
+    <dependency>
+        <groupId>io.github.bonigarcia</groupId>
+        <artifactId>webdrivermanager</artifactId>
+        <version>6.4.0</version>
+        <scope>compile</scope>
+    </dependency>
+
+    <!-- This dependency is to implement the dependency injection to connect all the classes and pass the same driver across the classes using TestContext -->
     <dependency>
         <groupId>io.cucumber</groupId>
         <artifactId>cucumber-picocontainer</artifactId>
         <version>7.34.3</version>
     </dependency>
 
+    <!-- This dependency is used to generate the extentreports -->
+    <dependency>
+        <groupId>com.aventstack</groupId>
+        <artifactId>extentreports</artifactId>
+        <version>5.1.2</version>
+    </dependency>
+
+    <!-- This dependency is used to support extent report as an adaptor to the testcases -->
+    <dependency>
+        <groupId>tech.grasshopper</groupId>
+        <artifactId>extentreports-cucumber7-adapter</artifactId>
+        <version>1.14.0</version>
+    </dependency>
+
+    <!-- This dependency is used to convert the file format into Byte format in attaching the screenshots to the extentreport -->
+    <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>2.22.0</version>
+        <scope>compile</scope>
+    </dependency>
+
+    <!-- This is first part of logging functionality where the classes in this are used to read the data and compile it as a log -->
+    <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-api</artifactId>
+        <version>2.26.1</version>
+        <scope>compile</scope>
+    </dependency>
+
+    <!-- This is the second part of logging functionality which has classes that use complied data to format and show in the console -->
+    <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-core</artifactId>
+        <version>2.26.1</version>
+        <scope>compile</scope>
+    </dependency>
+
   </dependencies>
 
-  <build>
-    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to parent pom) -->
-      <plugins>
-        <!-- clean lifecycle, see https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
-        <plugin>
-          <artifactId>maven-clean-plugin</artifactId>
-          <version>3.1.0</version>
-        </plugin>
-        <plugin>
-          <artifactId>maven-compiler-plugin</artifactId>
-          <version>3.8.0</version>
-        </plugin>
-        <plugin>
-          <artifactId>maven-install-plugin</artifactId>
-          <version>2.5.2</version>
-        </plugin>
-      </plugins>
-    </pluginManagement>
+  <build> 
+    <plugins> 
+      <plugin> 
+        <groupId>org.apache.maven.plugins</groupId> 
+        <artifactId>maven-surefire-plugin</artifactId> 
+        <version>3.2.5</version> 
+        <configuration>
+        <properties>
+            <property>
+                <name>dataproviderthreadcount</name> <!-- defines how many testcases shoud be run in parallel -->
+                <value>2</value>
+            </property>
+        </properties>
+    </configuration>
+      </plugin> 
+    </plugins> 
   </build>
+
 </project>
