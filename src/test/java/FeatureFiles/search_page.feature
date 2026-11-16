@@ -14,7 +14,7 @@ When user enter emailaddress
 Then user click on "Continue with Email" button
 Then user be logged into application successfully
 When user enter location in enter destination field
-And user select fromdate and todate and month as frommonth and tomonth
+And user select fromdate and todate and month as fromMonthYear and toMonthYear
 And user select number of guests by adults and children and rooms and children ages
 And user click on "Search" button
 Then user sees the list of hotels for the given location

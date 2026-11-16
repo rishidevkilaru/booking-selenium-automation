@@ -4,7 +4,7 @@ Scenario Outline: User select hotel from the results from search page using Exce
 Given user is on login page
 And user loads test data for "<TestCaseId>" from sheet "HotelSelectionTestData"
 When user enter location in enter destination field
-And user select fromdate and todate and month as frommonth and tomonth
+And user select fromdate and todate and month as fromMonthYear and toMonthYear
 And user select number of guests by adults and children and rooms and children ages
 And user click on "Search" button
 Then user sees the list of hotels for the given location
@@ -15,7 +15,7 @@ Then user lands on the hotel details page
 Examples:
 |TestCaseId|
 |TC001|
-
+|TC002|
 
 # Background: User login and search for hotels by location
 # Given user is on login page

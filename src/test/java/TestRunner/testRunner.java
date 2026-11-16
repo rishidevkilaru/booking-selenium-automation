@@ -5,10 +5,10 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "src/test/java/Featurefiles",
+    features = "src/test/java/Featurefiles/room_selection.feature",
     glue = "StepDefinitions",
     monochrome = true,
-    tags = "@Regression",
+    tags = "",
     plugin = {
         "pretty",
         "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",

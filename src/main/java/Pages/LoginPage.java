@@ -22,7 +22,7 @@ public class LoginPage {
         PageFactory.initElements(driver, this); // this is to initialize the @FindBy keyword and find elements in the page and assign them to the webelements
     }
 
-    @FindBy(xpath = "//body//div[@id='onetrust-consent-sdk']//button[@id='onetrust-accept-btn-handler']")
+    @FindBy(xpath = "//div[@id='onetrust-button-group']//button[@id='onetrust-accept-btn-handler']")
     WebElement acceptCookies;
 
     @FindBy(xpath = "//span[contains(text(),'Sign in or register')]")

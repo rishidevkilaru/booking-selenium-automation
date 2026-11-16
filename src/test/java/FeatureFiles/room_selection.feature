@@ -22,7 +22,7 @@ Then user confirms the room selection by clicking Reserve button
 And user is navigated to booking details page
 Examples:
 |TestCaseId|
-#|TC001|
+|TC001|
 |TC002|
 
 # Background: User login, search for hotels by location and select the rooms in the selected hotel

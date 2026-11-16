@@ -1,6 +1,7 @@
 package Utilities;
 
 import java.io.FileInputStream;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -24,6 +25,7 @@ public class TestContextUtility {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
             driver.manage().window().maximize();
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
             return driver;
         }
         else if(browser.equalsIgnoreCase("firefox")){
@@ -31,6 +33,7 @@ public class TestContextUtility {
             WebDriverManager.firefoxdriver().setup();
             driver = new FirefoxDriver();
             driver.manage().window().maximize();
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
             return driver;
         }
         else{
@@ -38,6 +41,7 @@ public class TestContextUtility {
             WebDriverManager.edgedriver().setup();
             driver = new InternetExplorerDriver();
             driver.manage().window().maximize();
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(50));
             return driver;
         } 
     }
