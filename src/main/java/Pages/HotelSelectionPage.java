@@ -23,10 +23,10 @@ public class HotelSelectionPage {
         PageFactory.initElements(driver, this);
     }
 
-    @FindBy(xpath = "(//legend[h2[span[contains(text(),'Property rating')]]]//following-sibling::div)[2]//div/label/span/div/div/div")
+    @FindBy(xpath = "(//legend[h2[span[span[contains(text(),'Property rating')]]]]//following-sibling::div)[2]//div/label/span/div/div/div")
     List<WebElement> propertyRatingFilterText;
 
-    @FindBy(xpath = "(//legend[h2[span[contains(text(),'Property rating')]]]//following-sibling::div)[2]//span[@class='c850687b9b']")
+    @FindBy(xpath = "(//legend[h2[span[span[contains(text(),'Property rating')]]]]//following-sibling::div)[2]//span[@class='c850687b9b']")
     List<WebElement> propertyRatingFilterCheckBox;
 
     @FindBy(xpath = "//legend[h2[span[contains(text(),'Meals')]]]//following-sibling::div/div/label/span/div/div/div")

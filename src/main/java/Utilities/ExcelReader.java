@@ -9,9 +9,9 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
 
-public class ExcelReader {
-
-    private static final String FILE_PATH = "D:\\My Learnings\\Selenium+Cucumber+Java\\booking_app_selenium_practice\\src\\main\\java\\TestData\\TestDataSheet.xlsx";
+public class ExcelReader{
+        
+    private static final String FILE_PATH = System.getProperty("user.dir")+"\\src\\main\\java\\TestData\\TestDataSheet.xlsx";
     private static final DataFormatter FORMATTER = new DataFormatter();
 
     public static Map<String, String> getRowData(String sheetName, String testCaseId) {

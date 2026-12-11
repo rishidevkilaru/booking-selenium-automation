@@ -28,4 +28,4 @@ Examples:
 # Then user be logged into application successfully
 # Examples:
 # |EmailAddress|Password|
-# |rishidevkilaru2995@gmail.com|xxxxxxxxxx|
+# |rishidevkilaru2995@gmail.com|xxxxxxxxxxxx|
