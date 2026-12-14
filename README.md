@@ -78,6 +78,21 @@ The framework uses Excel-based test data and properties-based configuration. My 
 
 Authentication scenarios may require valid test credentials and may be affected by external website authentication mechanisms.
 
+## Framework Evolution
+
+The framework is incrementally developed and enhanced from basic Selenium WebDriver automation to a reusable, data-driven BDD framework.
+
+Key improvements include:
+
+- Transition from manually managed browser drivers to WebDriverManager.
+- Introduction of Page Object Model and PageFactory.
+- Implementation of Excel-based data-driven testing.
+- Introduction of dependency injection for shared WebDriver management.
+- Integration of logging, Extent Reports and failed scenario screenshots.
+- Implementation of parallel execution and failed scenario reruns.
+
+The Git commit history demonstrates the progressive development of these capabilities.
+
 ## Disclaimer
 
 This project is developed for educational and portfolio purposes to demonstrate software quality engineering and test automation skills. It is not affiliated with Booking.com.
