@@ -80,4 +80,4 @@ Authentication scenarios may require valid test credentials and may be affected 
 
 ## Disclaimer
 
-This project is developed for educational and portfolio purposes to demonstrate my software quality engineering knowledge and test automation skills. It is not affiliated with Booking.com.
+This project is developed for educational and portfolio purposes to demonstrate software quality engineering and test automation skills. It is not affiliated with Booking.com.
