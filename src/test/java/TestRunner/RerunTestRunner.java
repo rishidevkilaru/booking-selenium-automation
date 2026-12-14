@@ -23,6 +23,6 @@ public class RerunTestRunner extends AbstractTestNGCucumberTests{
         return super.scenarios();
     }
 
-    // mvn clean test -Dtest=RerunTestRunner   -- This will run the RerunTestRunner class
+    // mvn test -Dtest=RerunTestRunner   -- This will run the RerunTestRunner class
 }
 
