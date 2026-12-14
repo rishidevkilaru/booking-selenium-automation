@@ -1,12 +1,11 @@
 package TestRunner;
 
 import org.testng.annotations.DataProvider;
-
 import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-    features = "@test-output-failed/Screenshots/failedScenarios.txt",
+    features = "@test-output-failed/failedScenarios.txt",
     glue = "StepDefinitions",
     monochrome = true,
     plugin = {
