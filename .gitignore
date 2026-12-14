@@ -1,0 +1,26 @@
+# Maven build files
+target/
+
+# Test execution reports
+test-output/
+test-output-failed/
+
+# IDE configuration
+.vscode/
+.idea/
+*.iml
+
+# Compiled Java files
+*.class
+
+# Log files
+*.log
+
+# Local environment and secrets
+.env
+.env.*
+secrets.properties
+
+# Operating system files
+.DS_Store
+Thumbs.db
